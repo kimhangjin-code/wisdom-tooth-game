@@ -1066,7 +1066,7 @@ function boot() {
   window.addEventListener('resize', fitTitle);
 }
 boot();
-if (location.search.indexOf('debug') >= 0) { window.__G = G; window.__D = { nextPatient, makePatient, endGame, zap, crack, bleed, extract, enterPull, fail, finishSuction, evalCut, tipW, hearts, setCombo, drag, splats: () => splats, clear: () => { parts = []; floats = []; bolts = []; splats = []; } }; }
+if (location.search.indexOf('debug') >= 0) { window.__G = G; window.__D = { AU, setScore, geo: () => ({ S, OX, OY }), suck, nextPatient, makePatient, endGame, zap, crack, bleed, extract, enterPull, fail, finishSuction, evalCut, tipW, hearts, setCombo, drag, splats: () => splats, clear: () => { parts = []; floats = []; bolts = []; splats = []; } }; }
 try {
   const hot = window.claude && window.claude.hot;
   if (hot) {
