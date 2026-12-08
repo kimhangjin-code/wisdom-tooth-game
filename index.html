@@ -3,11 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>사랑니 뽑기왕</title>
+<title>사랑니 뽑기왕 · Wisdom Tooth Extraction King</title>
 <meta name="claude:search" content="A one-screen arcade game about pulling wisdom teeth. Rock the tooth with forceps without touching the glowing nerve canal, then flick it out; rushing, yanking early or slicing a red vessel sprays blood that you rub away with a suction tip. Endless patients get harder, with combos, perfect timing, ranks and a score-sharing button. Cutaway jaw illustration with ivory bone, coral gum and a golden nerve, made by a wisdom tooth clinic, in the spirit of Operation-style skill games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@400;600;800&display=swap" rel="stylesheet">
+<meta name="description" content="흔들고, 자르고, 뽑는 사랑니 발치 게임. 압구정 사랑이아프니 × The Wisdom Tooth Wizard">
+<meta property="og:type" content="website">
+<meta property="og:title" content="사랑니 뽑기왕 · Wisdom Tooth Extraction King">
+<meta property="og:description" content="흔들고, 자르고, 뽑는 사랑니 발치 게임. 압구정 사랑이아프니 × The Wisdom Tooth Wizard">
+<meta property="og:url" content="https://kimhangjin-code.github.io/wisdom-tooth-game/">
+<meta property="og:image" content="https://kimhangjin-code.github.io/wisdom-tooth-game/og/ko.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ko" href="https://kimhangjin-code.github.io/wisdom-tooth-game/ko/">
+<link rel="alternate" hreflang="en" href="https://kimhangjin-code.github.io/wisdom-tooth-game/en/">
+<link rel="alternate" hreflang="es" href="https://kimhangjin-code.github.io/wisdom-tooth-game/es/">
+<link rel="alternate" hreflang="pt" href="https://kimhangjin-code.github.io/wisdom-tooth-game/pt/">
+<link rel="alternate" hreflang="ja" href="https://kimhangjin-code.github.io/wisdom-tooth-game/ja/">
+<link rel="alternate" hreflang="zh" href="https://kimhangjin-code.github.io/wisdom-tooth-game/zh/">
+<link rel="alternate" hreflang="de" href="https://kimhangjin-code.github.io/wisdom-tooth-game/de/">
+<link rel="alternate" hreflang="fr" href="https://kimhangjin-code.github.io/wisdom-tooth-game/fr/">
+<link rel="alternate" hreflang="it" href="https://kimhangjin-code.github.io/wisdom-tooth-game/it/">
+<link rel="alternate" hreflang="id" href="https://kimhangjin-code.github.io/wisdom-tooth-game/id/">
+<link rel="alternate" hreflang="ms" href="https://kimhangjin-code.github.io/wisdom-tooth-game/ms/">
+<link rel="alternate" hreflang="vi" href="https://kimhangjin-code.github.io/wisdom-tooth-game/vi/">
+<link rel="alternate" hreflang="ar" href="https://kimhangjin-code.github.io/wisdom-tooth-game/ar/">
+<link rel="alternate" hreflang="th" href="https://kimhangjin-code.github.io/wisdom-tooth-game/th/">
+<link rel="alternate" hreflang="hi" href="https://kimhangjin-code.github.io/wisdom-tooth-game/hi/">
+<link rel="alternate" hreflang="x-default" href="https://kimhangjin-code.github.io/wisdom-tooth-game/">
+<script src="i18n.js"></script>
+<script>
+(function () {
+  var I = window.I18N, l = null, f = window.FORCE_LANG, d = document.documentElement;
+  if (f && I[f]) l = f;
+  if (!l) { var q = location.search.match(/[?&]lang=([a-z]{2})/); if (q && I[q[1]]) l = q[1]; }
+  if (!l) { try { var s = JSON.parse(localStorage.getItem('stb.lang')); if (s && I[s]) l = s; } catch (e) {} }
+  if (!l) { var a = navigator.languages || [navigator.language || 'en']; for (var i = 0; i < a.length && !l; i++) { var c = String(a[i]).toLowerCase().slice(0, 2); if (I[c]) l = c; } }
+  l = l || 'en';
+  var F = {
+    ko: ['Black Han Sans', 400, 'Gothic A1', 'family=Black+Han+Sans&family=Gothic+A1:wght@400;600;800'],
+    ja: ['M PLUS Rounded 1c', 800, 'M PLUS Rounded 1c', 'family=M+PLUS+Rounded+1c:wght@400;700;800'],
+    zh: ['Noto Sans SC', 900, 'Noto Sans SC', 'family=Noto+Sans+SC:wght@400;600;900'],
+    ar: ['Cairo', 900, 'Cairo', 'family=Cairo:wght@400;600;800;900'],
+    th: ['Kanit', 700, 'Kanit', 'family=Kanit:wght@400;600;700'],
+    hi: ['Baloo 2', 800, 'Baloo 2', 'family=Baloo+2:wght@400;600;800']
+  }, ff = F[l] || ['Be Vietnam Pro', 900, 'Be Vietnam Pro', 'family=Be+Vietnam+Pro:wght@400;600;800;900'];
+  var k = document.createElement('link'); k.rel = 'stylesheet'; k.href = 'https://fonts.googleapis.com/css2?' + ff[3] + '&display=swap'; document.head.appendChild(k);
+  d.style.setProperty('--fd', '"' + ff[0] + '"'); d.style.setProperty('--fdw', ff[1]); d.style.setProperty('--fb', '"' + ff[2] + '"');
+  d.lang = l === 'zh' ? 'zh-CN' : l === 'pt' ? 'pt-PT' : l; d.dir = l === 'ar' ? 'rtl' : 'ltr';
+  if (l !== 'ko') d.classList.add('intl');
+  document.title = I[l].name; window.LG = l;
+})();
+</script>
 <style>
 /* VOICE occasion: a tense, juicy one-more-try arcade game
    IDEA the cutaway jaw on a dental operatory monitor, played with forceps
@@ -15,11 +64,11 @@
    COLOUR surgical-drape teal housing, mouth plum, gum coral, bone ivory, enamel white, nerve gold, alarm red
    TYPE Black Han Sans for scores and titles + Gothic A1 for text
    LAYOUT one phone-shaped screen: HUD on top, scene in the middle, meter and hint at the bottom; wider screens centre the column on teal */
-:root{color-scheme:dark;--teal:#0d5f5a;--teal2:#073a37;--gold:#ffc83d;--red:#ff4b3e;--mint:#6ff0c4;--plum:#2a0b15}
+:root{--fd:"Black Han Sans";--fdw:400;--fb:"Gothic A1";color-scheme:dark;--teal:#0d5f5a;--teal2:#073a37;--gold:#ffc83d;--red:#ff4b3e;--mint:#6ff0c4;--plum:#2a0b15}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
-body{background:var(--teal2);color:#fff;font:16px/1.45 "Gothic A1",system-ui,-apple-system,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+body{background:var(--teal2);color:#fff;font:16px/1.45 var(--fb),system-ui,-apple-system,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
 #wrap{position:relative;height:100%;max-width:480px;margin:0 auto;overflow:hidden;background:var(--plum)}
 @media(min-width:520px){body{background:radial-gradient(120% 90% at 50% 30%,var(--teal) 0%,var(--teal2) 70%)}#wrap{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 90px rgba(0,0,0,.5)}}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
@@ -29,7 +78,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .hearts svg{width:26px;height:24px;transition:transform .2s,opacity .2s}
 .hearts svg.off{opacity:.25;transform:scale(.8)}
 .mid{text-align:center}
-.score{font-family:"Black Han Sans",sans-serif;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+.score{font-family:var(--fd),sans-serif;font-weight:var(--fdw);font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
 .score.bump{animation:bump .35s}
 @keyframes bump{40%{transform:scale(1.25);color:var(--gold)}}
 .best{font-size:13px;opacity:.7;margin-top:2px}
@@ -42,7 +91,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.15);white-space:nowrap}
 .chip.gold{background:var(--gold);color:#3b2700}
 .chip.warn{background:rgba(255,75,62,.85)}
-.combo{margin-left:auto;font-family:"Black Han Sans",sans-serif;font-size:22px;color:var(--gold);white-space:nowrap}
+.combo{margin-left:auto;font-family:var(--fd),sans-serif;font-weight:var(--fdw);font-size:22px;color:var(--gold);white-space:nowrap}
 .combo.pop{animation:bump .35s}
 .timer{margin-top:8px;height:7px;border-radius:7px;background:rgba(255,255,255,.15);overflow:hidden}
 .timer i{display:block;height:100%;width:100%;background:var(--mint);border-radius:7px;transition:background .3s}
@@ -61,36 +110,58 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #over{background:linear-gradient(rgba(18,4,9,.25),rgba(18,4,9,.9) 40%)}
 .brand{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:0;right:0;display:flex;justify-content:center;align-items:center;gap:8px;font-size:13px;font-weight:600;color:rgba(255,255,255,.75);pointer-events:none}
 .brand img{height:30px;width:auto;display:block}
-.brand span:first-child{margin-right:-3px;font-weight:700;color:#fff}
-.title{font-family:"Black Han Sans",sans-serif;font-size:clamp(44px,13vw,60px);line-height:1.02;letter-spacing:-.01em;margin:0;text-shadow:0 4px 0 rgba(0,0,0,.35)}
+.brand{direction:ltr}
+.brand .ap{margin-right:-3px;font-weight:700;color:#fff}
+.brand .tw{font-weight:800;color:#fff}
+html.intl .brand img{height:24px}
+.title b{font-weight:inherit;white-space:nowrap}
+.title span{white-space:nowrap}
+.stats span{display:block;line-height:1.25;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.langs{display:inline-flex;align-items:center;gap:6px;margin-top:14px;pointer-events:auto;opacity:.85}
+.langs svg{width:18px;height:18px}
+.langs select{pointer-events:auto;appearance:none;-webkit-appearance:none;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:6px 26px 6px 10px;font:600 14px var(--fb),sans-serif;background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(135deg,#fff 50%,transparent 50%);background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+[dir=rtl] .langs select{padding:6px 10px 6px 26px;background-position:9px 52%,14px 52%}
+.langs option{color:#111;background:#fff}
+html.intl .promo{grid-template-columns:1fr}
+html.intl .pr.yt{min-height:0;padding:14px 14px}
+html.intl .pr.yt b{font-size:20px}
+html.intl .pr.yt span{font-size:13px}
+html.intl .pr.yt svg{width:38px;height:27px}
+html.intl .pr.cl{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:2px;padding:8px 12px;background:rgba(255,255,255,.06)}
+html.intl .pr.cl img{height:18px}
+html.intl .pr.cl b{font-size:13px}
+html.intl .pr.cl span{flex-basis:100%;font-size:11.5px}
+[dir=rtl] .pr,[dir=rtl] .rules{text-align:right}
+[dir=rtl] .pr{align-items:flex-start}
+.title{font-family:var(--fd),sans-serif;font-weight:var(--fdw);font-size:clamp(44px,13vw,60px);line-height:1.02;letter-spacing:-.01em;margin:0;text-shadow:0 4px 0 rgba(0,0,0,.35)}
 .title span{color:var(--gold)}
 .sub{margin:8px 0 18px;font-size:16px;opacity:.85}
 .rules{list-style:none;margin:0 auto 16px;padding:0;max-width:340px;text-align:left;display:grid;gap:8px}
 .rules li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
 .rules svg{width:34px;height:34px}
-.btn{pointer-events:auto;display:block;width:100%;max-width:340px;margin:0 auto;min-height:58px;border:0;border-radius:16px;background:var(--gold);color:#3b2400;font:24px "Black Han Sans",sans-serif;cursor:pointer;box-shadow:0 5px 0 #b9860f}
+.btn{pointer-events:auto;display:block;width:100%;max-width:340px;margin:0 auto;min-height:58px;border:0;border-radius:16px;background:var(--gold);color:#3b2400;font:var(--fdw) 24px var(--fd),sans-serif;cursor:pointer;box-shadow:0 5px 0 #b9860f}
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b9860f}
 .bestline{margin-top:12px;font-size:14px;opacity:.75}
 .over-k{font-size:15px;opacity:.8;margin:0}
-.big{font-family:"Black Han Sans",sans-serif;font-size:clamp(56px,17vw,76px);line-height:1;margin:4px 0;font-variant-numeric:tabular-nums}
+.big{font-family:var(--fd),sans-serif;font-weight:var(--fdw);font-size:clamp(56px,17vw,76px);line-height:1;margin:4px 0;font-variant-numeric:tabular-nums}
 .newb{display:inline-block;background:var(--gold);color:#3b2400;font-weight:800;font-size:13px;padding:3px 10px;border-radius:99px;margin-bottom:8px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:340px;margin:10px auto 14px}
 .stats div{background:rgba(255,255,255,.09);border-radius:12px;padding:8px 4px}
-.stats b{display:block;font-family:"Black Han Sans",sans-serif;font-size:24px;font-weight:400}
+.stats b{display:block;font-family:var(--fd),sans-serif;font-weight:var(--fdw);font-size:24px}
 .stats span{font-size:12px;opacity:.75}
 .rank{max-width:340px;margin:0 auto 16px;text-align:left}
 .rank-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.rank-top b{font-family:"Black Han Sans",sans-serif;font-size:24px;font-weight:400;color:var(--gold)}
+.rank-top b{font-family:var(--fd),sans-serif;font-weight:var(--fdw);font-size:24px;color:var(--gold)}
 .rank-top span{font-size:13px;opacity:.8}
 .rank .bar{height:8px;border-radius:8px;background:rgba(255,255,255,.15);margin-top:6px;overflow:hidden}
 .rank .bar i{display:block;height:100%;background:var(--gold);border-radius:8px}
-.share{pointer-events:auto;display:block;width:100%;max-width:340px;margin:10px auto 0;min-height:44px;border:1.5px solid rgba(255,255,255,.35);border-radius:14px;background:transparent;color:#fff;font:600 15px "Gothic A1",sans-serif;cursor:pointer}
-#shareBox{display:block;width:100%;max-width:340px;margin:8px auto 0;height:64px;border-radius:10px;border:0;padding:8px;font:14px "Gothic A1",sans-serif;-webkit-user-select:text;user-select:text;resize:none}
+.share{pointer-events:auto;display:block;width:100%;max-width:340px;margin:10px auto 0;min-height:44px;border:1.5px solid rgba(255,255,255,.35);border-radius:14px;background:transparent;color:#fff;font:600 15px var(--fb),sans-serif;cursor:pointer}
+#shareBox{display:block;width:100%;max-width:340px;margin:8px auto 0;height:64px;border-radius:10px;border:0;padding:8px;font:14px var(--fb),sans-serif;-webkit-user-select:text;user-select:text;resize:none}
 .promo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:340px;margin:14px auto 0}
 .pr{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 11px;border-radius:14px;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;text-align:left;min-height:84px}
 .pr:active{background:rgba(255,255,255,.18)}
 .pr:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.pr b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:15px;line-height:1.15}
+.pr b{font-family:var(--fd),sans-serif;font-weight:var(--fdw);font-size:15px;line-height:1.15}
 .pr span{font-size:12px;opacity:.78;line-height:1.35}
 .pr img{height:22px;width:auto}
 .pr svg{width:30px;height:21px}
@@ -104,63 +175,64 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
   <div class="hud">
     <div class="row">
       <div class="hearts" id="hearts"></div>
-      <div class="mid"><div class="score" id="score">0</div><div class="best" id="bestT">최고 0</div></div>
-      <button class="ic" id="mute" aria-label="소리 켜기 또는 끄기"></button>
+      <div class="mid"><div class="score" id="score">0</div><div class="best" id="bestT"></div></div>
+      <button class="ic" id="mute" data-ia="mute"></button>
     </div>
-    <div class="prow"><span class="tag" id="ptag">환자 1</span><span id="chips"></span><span class="combo" id="combo"></span></div>
+    <div class="prow"><span class="tag" id="ptag"></span><span id="chips"></span><span class="combo" id="combo"></span></div>
     <div class="timer" id="timerBox"><i id="timer"></i></div>
   </div>
 
   <div class="bottom">
-    <div class="meter" id="meter"><span>흔들림</span><div class="bar"><i id="loose"></i></div><b id="looseP">0%</b></div>
+    <div class="meter" id="meter"><span data-i="meter">흔들림</span><div class="bar"><i id="loose"></i></div><b id="looseP">0%</b></div>
     <div class="hint" id="hint"></div>
   </div>
 
   <div class="overlay" id="start">
-    <div class="brand"><span>압구정</span><img src="img/wordmark-light.png" alt="압구정 사랑이아프니"><span>× The Wisdom Tooth Wizard</span></div>
+    <div class="brand" id="brand"><span class="ap">압구정</span><img src="img/wordmark-light.png" alt="압구정 사랑이아프니"><span>× The Wisdom Tooth Wizard</span></div>
     <div class="card">
-      <h1 class="title">사랑니<br><span>뽑기왕</span></h1>
-      <p class="sub">흔들고, 자르고, 뽑아라.</p>
+      <h1 class="title" id="title"><b data-i="t1">사랑니</b><br><span data-i="t2">뽑기왕</span></h1>
+      <p class="sub" data-i="sub">흔들고, 자르고, 뽑아라.</p>
       <ul class="rules">
-        <li><svg viewBox="0 0 34 34"><path d="M5 17h24M10 11l-6 6 6 6M24 11l6 6-6 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>좌우로 드래그해서 흔들기. 크게 흔들수록 빨리 빠져요.</span></li>
-        <li><svg viewBox="0 0 34 34"><path d="M3 22c8 0 10-10 16-10s7 8 12 8" fill="none" stroke="#ffc83d" stroke-width="5" stroke-linecap="round"/><path d="M17 4l-3 8h5l-3 8" fill="none" stroke="#ff4b3e" stroke-width="2.5" stroke-linejoin="round"/></svg><span>뿌리가 노란 신경관에 닿으면 하트 하나가 사라져요.</span></li>
-        <li><svg viewBox="0 0 34 34"><path d="M17 3C12 11 8 16 8 21.5a9 9 0 0 0 18 0C26 16 22 11 17 3z" fill="#e0142e" stroke="#fff" stroke-width="2"/></svg><span>서두르면 피가 팍! 너무 빨리 흔들거나 덜 흔들고 당기면 출혈. 문질러서 석션.</span></li>
-        <li><svg viewBox="0 0 34 34"><circle cx="17" cy="20" r="11" fill="none" stroke="#ffc83d" stroke-width="2.5"/><path d="M17 26V6M11 12l6-6 6 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>다 흔들리면 위로 휙. 링이 가장 작을 때 PERFECT.</span></li>
+        <li><svg viewBox="0 0 34 34"><path d="M5 17h24M10 11l-6 6 6 6M24 11l6 6-6 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="r1">좌우로 드래그해서 흔들기. 크게 흔들수록 빨리 빠져요.</span></li>
+        <li><svg viewBox="0 0 34 34"><path d="M3 22c8 0 10-10 16-10s7 8 12 8" fill="none" stroke="#ffc83d" stroke-width="5" stroke-linecap="round"/><path d="M17 4l-3 8h5l-3 8" fill="none" stroke="#ff4b3e" stroke-width="2.5" stroke-linejoin="round"/></svg><span data-i="r2">뿌리가 노란 신경관에 닿으면 하트 하나가 사라져요.</span></li>
+        <li><svg viewBox="0 0 34 34"><path d="M17 3C12 11 8 16 8 21.5a9 9 0 0 0 18 0C26 16 22 11 17 3z" fill="#e0142e" stroke="#fff" stroke-width="2"/></svg><span data-i="r3">서두르면 피가 팍! 너무 빨리 흔들거나 덜 흔들고 당기면 출혈. 문질러서 석션.</span></li>
+        <li><svg viewBox="0 0 34 34"><circle cx="17" cy="20" r="11" fill="none" stroke="#ffc83d" stroke-width="2.5"/><path d="M17 26V6M11 12l6-6 6 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="r4">다 흔들리면 위로 휙. 링이 가장 작을 때 PERFECT.</span></li>
       </ul>
-      <button class="btn" id="go">진료 시작</button>
+      <button class="btn" id="go" data-i="go">진료 시작</button>
       <div class="bestline" id="bestStart"></div>
+      <label class="langs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M2.5 12h19M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19" fill="none" stroke="#fff" stroke-width="1.6"/></svg><select id="langSel" aria-label="Language"></select></label>
     </div>
   </div>
 
   <div class="overlay" id="over" hidden>
     <div class="card">
-      <p class="over-k" id="overWhy">진료 끝</p>
+      <p class="over-k" id="overWhy"></p>
       <div class="big" id="oScore">0</div>
-      <div class="newb" id="oNew" hidden>최고 기록 경신</div>
+      <div class="newb" id="oNew" data-i="newBest" hidden>최고 기록 경신</div>
       <div class="stats">
-        <div><b id="oPulled">0</b><span>뽑은 사랑니</span></div>
-        <div><b id="oCombo">0</b><span>최대 콤보</span></div>
+        <div><b id="oPulled">0</b><span data-i="sPulled">뽑은 사랑니</span></div>
+        <div><b id="oCombo">0</b><span data-i="sCombo">최대 콤보</span></div>
         <div><b id="oPerf">0</b><span>PERFECT</span></div>
-        <div><b id="oBleed">0</b><span>출혈</span></div>
+        <div><b id="oBleed">0</b><span data-i="sBleed">출혈</span></div>
       </div>
       <div class="rank">
-        <div class="rank-top"><b id="oRank">인턴</b><span id="oNext"></span></div>
+        <div class="rank-top"><b id="oRank"></b><span id="oNext"></span></div>
         <div class="bar"><i id="oRankBar"></i></div>
       </div>
-      <button class="btn" id="again">한 판 더</button>
-      <button class="share" id="share">내 점수 자랑하기 · 링크 복사</button>
-      <textarea id="shareBox" readonly hidden aria-label="자랑할 글"></textarea>
+      <button class="btn" id="again" data-i="again">한 판 더</button>
+      <button class="share" id="share" data-i="share">내 점수 자랑하기 · 링크 복사</button>
+      <textarea id="shareBox" readonly hidden data-ia="shareAria"></textarea>
       <div class="promo">
-        <a class="pr" href="https://www.youtube.com/@thewisdomtoothwizard" target="_blank" rel="noopener">
+        <a class="pr yt" href="https://www.youtube.com/@thewisdomtoothwizard" target="_blank" rel="noopener">
           <svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" rx="5" fill="#ff0033"/><path d="M12 6l8 4.5-8 4.5z" fill="#fff"/></svg>
-          <b>The Wisdom Tooth Wizard</b><span>진짜 사랑니 발치 · 유튜브</span>
+          <b>The Wisdom Tooth Wizard</b><span data-i="ytSub">진짜 사랑니 발치 · 유튜브</span>
         </a>
-        <a class="pr" href="https://naver.me/x8DOKqUr" target="_blank" rel="noopener">
+        <a class="pr cl" href="https://naver.me/x8DOKqUr" target="_blank" rel="noopener">
           <img src="img/mark.png" alt="" aria-hidden="true">
-          <b>압구정 사랑이아프니</b><span>진짜 사랑니는 여기서 · 010-2804-0432</span>
+          <b data-i="clinic">압구정 사랑이아프니</b><span data-i="clinicSub">진짜 사랑니는 여기서 · 010-2804-0432</span>
         </a>
       </div>
-      <div class="pmore">만든 곳: 압구정 사랑이아프니 · 구강악안면외과</div>
+      <div class="pmore" data-i="madeBy">만든 곳: 압구정 사랑이아프니 · 구강악안면외과</div>
     </div>
   </div>
 </div>
@@ -197,6 +269,16 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
+const LG = window.LG || 'ko', TX = window.I18N[LG];
+const t = (k, v) => {
+  let s = TX[k] != null ? TX[k] : window.I18N.en[k];
+  if (v) s = s.replace(/\{(\w+)\}/g, (m, a) => v[a]);
+  if (LG === 'fr') s = s.replace(/ ([!?:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+  return s;
+};
+const NUM = n => n.toLocaleString({ ar: 'en-US', hi: 'en-IN' }[LG] || LG);
+const cssv = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+const FD = cssv('--fd') || '"Black Han Sans"', FDW = cssv('--fdw') || '400';
 const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
 let best = store.get('stb.best', 0);
 
@@ -253,9 +335,9 @@ const AU = {
 };
 
 /* ---------- state ---------- */
-const NAMES = ['김', '이', '박', '최', '정', '강', '조', '윤', '장', '임', '한', '오', '서', '신', '권', '황'];
-const RANKS = [[0, '인턴'], [5, '레지던트'], [12, '전문의'], [20, '교수'], [30, '명의'], [45, '전설의 발치왕'], [60, '사랑니 마법사']];
-const SHARE_URL = 'https://kimhangjin-code.github.io/wisdom-tooth-game/';
+const NAMES = TX.names;
+const RANKS = [0, 5, 12, 20, 30, 45, 60].map((n, i) => [n, TX.ranks[i]]);
+const SITE = 'https://kimhangjin-code.github.io/wisdom-tooth-game/', SHARE_URL = SITE + LG + '/';
 const G = { mode: 'title', stage: 'demo', score: 0, hearts: 3, n: 0, combo: 0, maxCombo: 0, perfects: 0, pulled: 0, time: 0, t: 0,
   shake: 0, flash: 0, flashCol: '255,255,255', slow: 1, slowT: 0, inv: 0, prox: 0, cprox: 0, tickT: 0, pullT: 0, st: 0, wait: 0, after: null,
   P: null, w: null, pose: null, path: [], chunk: null, fly: null, clean: true,
@@ -273,7 +355,7 @@ function makePatient(n) {
   const wR = (lerp(18, 8, t) + (R() - .5) * 3) * (m.hook ? .82 : 1), wL = lerp(21, 11, t) + (R() - .5) * 3;
   const rl = 150 + R() * 20, sp = R() * 6, hk = m.hook ? 16 : R() * 4;
   const T = { rl, tm: { x: -24 - sp, y: 64 + rl }, td: { x: 24 + sp + hk, y: 64 + rl - hk * .4 }, gold: m.gold, cracks: [] };
-  const p = { n, m, wR, wL, T, need: Math.min(700, 220 + 22 * n) * (m.hard ? 1.45 : 1), time: Math.max(11, 22 - .6 * n), name: NAMES[(R() * NAMES.length) | 0] + '○○', lim: n === 1 ? 560 : m.bleeder ? 370 : 470, vessel: null };
+  const p = { n, m, wR, wL, T, need: Math.min(700, 220 + 22 * n) * (m.hard ? 1.45 : 1), time: Math.max(11, 22 - .6 * n), name: NAMES[(R() * NAMES.length) | 0], lim: n === 1 ? 560 : m.bleeder ? 370 : 470, vessel: null };
   if (m.cut && n > 3 && R() < .65) { const side = R() < .5 ? -1 : 1, below = R() < .4; p.vessel = { x: side * (56 + R() * 10), y: below ? 84 : 40, r: 9, done: false }; m.vessel = true; }
   if (m.cut) {
     p.cutBase = rad(-30 - R() * 8); p.base = rad(-8 - R() * 6); p.pl = { x: 0, y: 64 }; p.P = { x: 262, y: CREST + 6 };
@@ -436,24 +518,24 @@ function hearts() {
   h.innerHTML = s;
 }
 function setScore(add) {
-  const el = $('score'); el.textContent = G.score.toLocaleString('ko-KR');
+  const el = $('score'); el.textContent = NUM(G.score);
   if (add) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
 }
 function setCombo() {
-  const el = $('combo'); el.textContent = G.combo >= 2 ? `콤보 ×${G.combo}` : '';
+  const el = $('combo'); el.textContent = G.combo >= 2 ? t('combo', { n: G.combo }) : '';
   if (G.combo >= 2) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
 }
 function hintFor() {
   const P = G.P; if (!P) return '';
-  if (G.stage === 'suction') return '석션! 화면의 피를 문질러 닦아요';
-  if (G.stage === 'cut') return P.vessel && !P.vessel.done ? '점선을 따라 쓱 · 빨간 혈관은 피해서!' : '점선을 따라 한 번에 쓱 · 너무 깊으면 신경';
-  if (G.stage === 'pull') return '위로 휙! 링이 가장 작을 때 PERFECT';
+  if (G.stage === 'suction') return t('hSuction');
+  if (G.stage === 'cut') return P.vessel && !P.vessel.done ? t('hCutV') : t('hCut');
+  if (G.stage === 'pull') return t('hPull');
   if (G.stage === 'wiggle') {
-    if (G.tension > .3) return '살살! 너무 빨리 흔들면 피가 팍';
-    if (P.m.bleeder) return '출혈 체질! 천천히 크게 흔들어요';
-    if (P.m.nervous) return '환자가 떨어요! 흔들림을 잡아주세요';
-    if (P.n <= 2) return '좌우로 드래그 · 노란 신경관에 뿌리가 닿으면 안 돼요';
-    return '끝까지 크게 흔들수록 빨리 빠져요';
+    if (G.tension > .3) return t('hTension');
+    if (P.m.bleeder) return t('hBleeder');
+    if (P.m.nervous) return t('hNervous');
+    if (P.n <= 2) return t('hFirst');
+    return t('hDefault');
   }
   return '';
 }
@@ -468,15 +550,15 @@ function hud() {
 }
 function patientHud() {
   const P = G.P, m = P.m, chips = [];
-  if (m.cut) chips.push(['매복 · 잘라야 함', 'warn']);
-  if (m.nervous) chips.push(['겁쟁이', '']);
-  if (m.hard) chips.push(['단단한 뼈', '']);
-  if (m.hook) chips.push(['갈고리 뿌리', 'warn']);
-  if (m.bleeder) chips.push(['출혈 체질', 'warn']);
-  if (m.vessel) chips.push(['혈관 주의', 'warn']);
-  if (m.gold) chips.push(['황금니 ×3', 'gold']);
+  if (m.cut) chips.push([t('cCut'), 'warn']);
+  if (m.nervous) chips.push([t('cNervous'), '']);
+  if (m.hard) chips.push([t('cHard'), '']);
+  if (m.hook) chips.push([t('cHook'), 'warn']);
+  if (m.bleeder) chips.push([t('cBleeder'), 'warn']);
+  if (m.vessel) chips.push([t('cVessel'), 'warn']);
+  if (m.gold) chips.push([t('cGold'), 'gold']);
   $('chips').innerHTML = chips.map(([t, k]) => `<span class="chip ${k}">${t}</span> `).join('');
-  const tag = $('ptag'); tag.textContent = `환자 ${P.n} · ${P.name}`; tag.classList.remove('pop'); void tag.offsetWidth; tag.classList.add('pop');
+  const tag = $('ptag'); tag.textContent = t('patient', { n: P.n, name: P.name }); tag.classList.remove('pop'); void tag.offsetWidth; tag.classList.add('pop');
 }
 function nextPatient() {
   G.n++; G.P = makePatient(G.n);
@@ -493,22 +575,22 @@ function startGame() {
   if (!cw) resize();
   Object.assign(G, { mode: 'play', score: 0, hearts: 3, n: 0, combo: 0, maxCombo: 0, perfects: 0, pulled: 0, inv: 0, slow: 1, slowT: 0, flash: 0, bled: 0 });
   parts = []; floats = []; bolts = []; splats = [];
-  $('shareBox').hidden = true; $('share').textContent = '내 점수 자랑하기 · 링크 복사';
+  $('shareBox').hidden = true; $('share').textContent = t('share');
   $('start').hidden = true; $('over').hidden = true; wrap.classList.remove('idle');
-  $('bestT').textContent = '최고 ' + best.toLocaleString('ko-KR');
+  $('bestT').textContent = t('best', { n: NUM(best) });
   hearts(); setScore(false); setCombo(); nextPatient();
   AU.init();
 }
 function endGame(why) {
   G.mode = 'over'; G.stage = 'idle'; AU.set(AU.grind, 0); AU.set(AU.drill, 0); AU.set(AU.slurp, 0);
   const isNew = G.score > best; if (isNew) { best = G.score; store.set('stb.best', best); }
-  $('overWhy').textContent = why || '진료 끝';
-  $('oScore').textContent = G.score.toLocaleString('ko-KR'); $('oNew').hidden = !isNew || G.score === 0;
+  $('overWhy').textContent = why || t('over');
+  $('oScore').textContent = NUM(G.score); $('oNew').hidden = !isNew || G.score === 0;
   $('oPulled').textContent = G.pulled; $('oCombo').textContent = G.maxCombo; $('oPerf').textContent = G.perfects; $('oBleed').textContent = G.bled;
   let ri = 0; RANKS.forEach((r, i) => { if (G.pulled >= r[0]) ri = i; });
   $('oRank').textContent = RANKS[ri][1]; G.rankName = RANKS[ri][1];
   const nx = RANKS[ri + 1];
-  $('oNext').textContent = nx ? `${nx[1]}까지 ${nx[0] - G.pulled}개` : '최고 등급';
+  $('oNext').textContent = nx ? t('next', { rank: nx[1], n: nx[0] - G.pulled }) : t('top');
   $('oRankBar').style.width = (nx ? (G.pulled - RANKS[ri][0]) / (nx[0] - RANKS[ri][0]) * 100 : 100) + '%';
   wrap.classList.add('idle'); $('over').hidden = false; AU.over();
   setTimeout(() => $('again').focus(), 50);
@@ -516,7 +598,7 @@ function endGame(why) {
 function loseHeart(msg, x, y) {
   G.hearts--; G.combo = 0; G.clean = false; hearts(); setCombo();
   if (msg) float(x, y, msg, '#ff6a5a', 28, 1.3);
-  if (G.hearts <= 0) { G.stage = 'wait'; G.wait = 1.1; G.after = () => endGame('하트를 모두 잃었어요'); return true; }
+  if (G.hearts <= 0) { G.stage = 'wait'; G.wait = 1.1; G.after = () => endGame(t('lost')); return true; }
   return false;
 }
 function fail(msg) {
@@ -531,7 +613,7 @@ function zap(at, msg) {
   const w = G.w; w.phi *= .25; w.jp = 0; w.jv = 0; w.acc = Math.max(0, w.acc - G.P.need * .15); w.L = w.acc / G.P.need;
   lightning(at); burst(at.x, at.y, 26, '#ffe066', 380, 'spark', 300);
   AU.zap(); buzz([70, 40, 160]);
-  loseHeart(msg || '찌릿! 신경에 닿았다', at.x, at.y - 30);
+  loseHeart(msg || t('zap'), at.x, at.y - 30);
 }
 function crack(at) {
   const T = G.P.T, w = G.w;
@@ -540,8 +622,8 @@ function crack(at) {
   w.phi *= .45; drag.phi0 = w.phi; drag.x0 = drag.x;
   burst(at.x, at.y, 14, '#f3e2c0', 220);
   AU.crack(); buzz(40);
-  if (T.cracks.length >= 3) { fail('뿌리 골절!'); return; }
-  float(at.x - 10, at.y - 16, `뿌리에 금 ${T.cracks.length}/3`, '#fff', 20);
+  if (T.cracks.length >= 3) { fail(t('fracture')); return; }
+  float(at.x - 10, at.y - 16, t('crack', { n: T.cracks.length }), '#fff', 20);
 }
 /* ---------- bleeding & suction ---------- */
 function geyser(src, n, spd) {
@@ -576,9 +658,9 @@ function bleed(at, msg) {
   makeSplats(4 + (P.m.bleeder ? 2 : 1) + ((R() * 2) | 0));
   G.pool = 1; G.spurtT = .45; G.slurpV = 0;
   AU.splash(); buzz([40, 30, 140]);
-  if (G.bleeds >= 3) { G.stage = G.prevStage; fail('과다출혈! 환자 이송'); return; }
+  if (G.bleeds >= 3) { G.stage = G.prevStage; fail(t('overbleed')); return; }
   float(at.x, at.y - 40, msg, '#ff6a6a', 25, 1.5);
-  float(at.x, at.y - 8, `출혈 ${G.bleeds}/3`, '#ffffff', 18, 1.5);
+  float(at.x, at.y - 8, t('bleedN', { n: G.bleeds }), '#ffffff', 18, 1.5);
 }
 function suck(sp) {
   const d = Math.hypot(sp.x - drag.sx, sp.y - drag.sy); drag.sx = sp.x; drag.sy = sp.y;
@@ -596,12 +678,12 @@ function finishSuction() {
   splats = []; G.pool = 0; G.stage = G.prevStage || 'wiggle'; G.inv = .5; G.tension = 0;
   drag.on = false; drag.samples = []; G.path = [];
   AU.set(AU.slurp, 0); AU.good(); buzz(20);
-  float(200, CREST - 150, '석션 완료!', '#9ff5d6', 28);
+  float(200, CREST - 150, t('sucked'), '#9ff5d6', 28);
 }
 function enterPull() {
   G.stage = 'pull'; G.pullT = 0; drag.samples = [];
   AU.ready(); buzz(25);
-  const c = poseAt(0, 20); float(c.x, c.y - 90, '다 흔들렸다!', '#ffe27a', 26);
+  const c = poseAt(0, 20); float(c.x, c.y - 90, t('loose'), '#ffe27a', 26);
 }
 function poseAt(lx, ly) { const p = G.pose, v = rot(lx - p.pl.x, ly - p.pl.y, p.ang); return { x: p.x + v.x, y: p.y + v.y }; }
 function extract() {
@@ -618,9 +700,9 @@ function extract() {
   burst(c.x, c.y + 40, 16, '#c9374a', 260);
   if (P.m.gold) { burst(c.x, c.y, 24, '#ffc83d', 420, 'coin', 900); for (let i = 0; i < 5; i++) AU.coin(i); }
   float(c.x, c.y - 70, perfect ? 'PERFECT!' : 'GOOD', perfect ? '#ffe27a' : '#ffffff', perfect ? 42 : 32, 1.2);
-  float(c.x, c.y - 30, '+' + pts.toLocaleString('ko-KR'), '#ffffff', 26, 1.2);
-  if (G.clean) float(c.x, c.y + 6, '깔끔한 발치 +60', '#9ff5d6', 17, 1.2);
-  if (G.combo >= 3 && G.combo % 3 === 0) float(200, CREST - 250, `${G.combo}연속!`, '#ffc83d', 36, 1.3);
+  float(c.x, c.y - 30, '+' + NUM(pts), '#ffffff', 26, 1.2);
+  if (G.clean) float(c.x, c.y + 6, t('clean'), '#9ff5d6', 17, 1.2);
+  if (G.combo >= 3 && G.combo % 3 === 0) float(200, CREST - 250, t('streak', { n: G.combo }), '#ffc83d', 36, 1.3);
   AU.pop(); perfect ? AU.perfect() : AU.good(); buzz(perfect ? [20, 30, 40] : 25);
   G.wait = 1.05; G.after = nextPatient;
 }
@@ -630,12 +712,12 @@ function evalCut() {
   if (pts.length < 2 || G.stage !== 'cut') return;
   const left = pts.some(l => l.x < -44), right = pts.some(l => l.x > 44), ins = pts.filter(l => Math.abs(l.x) < 48);
   const c = G.pose ? poseAt(0, 62) : { x: 200, y: CREST };
-  if (!left || !right || ins.length < 2) { float(c.x, c.y - 60, '끝까지 쓱 그어요', '#ffffff', 20); AU.miss(); return; }
+  if (!left || !right || ins.length < 2) { float(c.x, c.y - 60, t('cutFull'), '#ffffff', 20); AU.miss(); return; }
   const dev = ins.reduce((s, l) => s + Math.abs(l.y - 62), 0) / ins.length;
-  if (dev > 15) { float(c.x, c.y - 60, '빗나감! −1초', '#ffffff', 22); G.time = Math.max(0, G.time - 1); AU.miss(); G.shake = 4; return; }
+  if (dev > 15) { float(c.x, c.y - 60, t('cutMiss'), '#ffffff', 22); G.time = Math.max(0, G.time - 1); AU.miss(); G.shake = 4; return; }
   const perfect = dev < 6, bonus = perfect ? 80 : 40;
   G.score += bonus; setScore(true); if (perfect) G.perfects++;
-  float(c.x, c.y - 70, perfect ? '완벽한 절단!' : '절단 성공', perfect ? '#ffe27a' : '#fff', perfect ? 30 : 24);
+  float(c.x, c.y - 70, perfect ? t('cutPerfect') : t('cutOk'), perfect ? '#ffe27a' : '#fff', perfect ? 30 : 24);
   float(c.x, c.y - 36, '+' + bonus, '#fff', 22);
   AU.cut(); perfect ? AU.perfect() : AU.good(); buzz(30);
   burst(c.x, c.y, 26, '#fff6dd', 360, 'spark', 400);
@@ -664,7 +746,7 @@ const onMove = e => {
   if (G.stage === 'wiggle') {
     drag.samples.push({ x: p.x, y: p.y, t: now }); while (drag.samples.length > 2 && now - drag.samples[0].t > 160) drag.samples.shift();
     const s0 = drag.samples[0], dy = s0.y - p.y, dx = Math.abs(p.x - s0.x);
-    if (dy > 60 && dy > dx * 1.4 && dy / (now - s0.t + 1) > .35 && G.w.L < 1 && G.inv <= 0) bleed({ x: G.P.P.x, y: CREST - 70 }, '덜 흔들고 당겼다! 피 팍!');
+    if (dy > 60 && dy > dx * 1.4 && dy / (now - s0.t + 1) > .35 && G.w.L < 1 && G.inv <= 0) bleed({ x: G.P.P.x, y: CREST - 70 }, t('yank'));
   } else if (G.stage === 'pull') {
     drag.samples.push({ y: p.y, t: now }); while (drag.samples.length > 2 && now - drag.samples[0].t > 160) drag.samples.shift();
     const s0 = drag.samples[0], dy = s0.y - p.y;
@@ -673,10 +755,10 @@ const onMove = e => {
     const last = G.path[G.path.length - 1] || p, d = Math.hypot(p.x - last.x, p.y - last.y), k = Math.ceil(d / 5);
     for (let i = 1; i <= k; i++) G.path.push({ x: last.x + (p.x - last.x) * i / k, y: last.y + (p.y - last.y) * i / k });
     const l = toCut(p), V = G.P.vessel;
-    if (V && !V.done && G.inv <= 0 && Math.hypot(l.x - V.x, l.y - V.y) < V.r + 3) { V.done = true; bleed(p, '혈관을 건드렸다! 피 팍!'); return; }
+    if (V && !V.done && G.inv <= 0 && Math.hypot(l.x - V.x, l.y - V.y) < V.r + 3) { V.done = true; bleed(p, t('vessel')); return; }
     if (Math.abs(l.x) < 50 && l.y > 30) {
       AU.set(AU.drill, .22); if (R() < .6) burst(p.x, p.y, 2, '#ffe9a8', 200, 'spark', 400);
-      if (l.y - 62 > 24 && G.inv <= 0) { G.path = []; AU.set(AU.drill, 0); zap(p, '너무 깊어! 신경 찌릿'); }
+      if (l.y - 62 > 24 && G.inv <= 0) { G.path = []; AU.set(AU.drill, 0); zap(p, t('deep')); }
     } else AU.set(AU.drill, .04);
   }
 };
@@ -695,18 +777,18 @@ for (const id of ['go', 'again']) {
   $(id).addEventListener('touchend', e => { e.preventDefault(); startGame(); });
 }
 $('share').addEventListener('click', () => {
-  const t = `사랑니 뽑기왕 ${G.score.toLocaleString('ko-KR')}점! 사랑니 ${G.pulled}개 뽑고 '${G.rankName || '인턴'}' 등급.\n너도 뽑아봐 → ${SHARE_URL}`;
+  const t = t('shareText', { score: NUM(G.score), n: G.pulled, rank: G.rankName || RANKS[0][1], url: SHARE_URL });
   const btn = $('share'), box = $('shareBox');
-  const ok = () => { btn.textContent = '복사했어요! 카톡에 붙여넣기'; };
+  const ok = () => { btn.textContent = t('copied'); };
   const legacy = () => {
     box.value = t; box.hidden = false; box.focus(); box.select();
     let done = false; try { done = document.execCommand('copy'); } catch (e) {}
-    if (done) ok(); else btn.textContent = '아래 글을 길게 눌러 복사하세요';
+    if (done) ok(); else btn.textContent = t('longPress');
   };
   try { navigator.clipboard.writeText(t).then(ok, legacy); } catch (e) { legacy(); }
 });
-window.addEventListener('error', e => { const el = $('bestStart'); if (el) el.textContent = '오류: ' + (e.message || '알 수 없음'); });
-window.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && G.mode !== 'play') { e.preventDefault(); startGame(); } });
+window.addEventListener('error', e => { const el = $('bestStart'); if (el) el.textContent = 'Error: ' + (e.message || '?'); });
+window.addEventListener('keydown', e => { if (e.target && e.target.tagName === 'SELECT') return; if ((e.key === ' ' || e.key === 'Enter') && G.mode !== 'play') { e.preventDefault(); startGame(); } });
 const muteIcon = () => { $('mute').innerHTML = AU.muted
   ? '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 9l5 6M21 9l-5 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>'
   : '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>'; };
@@ -724,7 +806,7 @@ function wiggle(dt) {
     const spd = drag.on ? Math.abs(deg(tgt - w.ptgt)) / dt : 0; w.ptgt = tgt;
     G.tension = clamp(spd > P.lim ? G.tension + (spd / P.lim - 1) * dt * 6 : G.tension - dt * .5, 0, 1.2);
     if (G.tension > .35) { G.beatT -= dt; if (G.beatT <= 0) { AU.beat(); buzz(12); G.beatT = lerp(.7, .3, clamp(G.tension, 0, 1)); } }
-    if (G.tension >= 1 && G.inv <= 0) { bleed({ x: P.P.x, y: CREST - 70 }, '너무 세게 흔들었다! 피 팍!'); return; }
+    if (G.tension >= 1 && G.inv <= 0) { bleed({ x: P.P.x, y: CREST - 70 }, t('hard')); return; }
   }
   if (P.m.nervous && live) { w.jT -= dt; if (w.jT <= 0) { w.jT = .55 + R() * .8; w.jv += (R() < .5 ? -1 : 1) * rad(30 + R() * 35); } }
   w.jv += (-60 * w.jp - 9 * w.jv) * dt; w.jp += w.jv * dt; if (G.stage === 'pull') w.jp *= .9;
@@ -759,7 +841,7 @@ function update(dt) {
   for (const b of bolts) b.life -= dt;
   bolts = bolts.filter(b => b.life > 0);
   if (!G.P) return;
-  if (G.mode === 'play' && ['cut', 'wiggle', 'pull', 'suction'].includes(G.stage)) { G.time -= gdt; if (G.time <= 0) { G.time = 0; fail('시간 초과!'); } }
+  if (G.mode === 'play' && ['cut', 'wiggle', 'pull', 'suction'].includes(G.stage)) { G.time -= gdt; if (G.time <= 0) { G.time = 0; fail(t('timeout')); } }
   for (const k of splats) { k.t += dt; for (const d of k.drips) d.len = Math.min(d.max, d.len + d.v * dt); }
   if (G.stage === 'suction') {
     G.spurtT -= gdt;
@@ -898,8 +980,9 @@ function render() {
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
   for (const f of floats) {
     const a = clamp(f.life / f.max * 2.2, 0, 1), sc = 1 + Math.max(0, (f.life - f.max + .15) / .15) * .4;
-    ctx.globalAlpha = a; ctx.font = `${f.size * sc}px "Black Han Sans", "Gothic A1", sans-serif`;
-    const hw = ctx.measureText(f.text).width / 2 + 10, fx = hw * 2 > 400 ? 200 : clamp(f.x, hw, 400 - hw);
+    ctx.globalAlpha = a; ctx.font = `${FDW} ${f.size * sc}px ${FD}, sans-serif`;
+    let tw = ctx.measureText(f.text).width; if (tw > 376) { ctx.font = `${FDW} ${f.size * sc * 376 / tw}px ${FD}, sans-serif`; tw = 376; }
+    const hw = tw / 2 + 10, fx = clamp(f.x, hw, 400 - hw);
     ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(35,8,14,.9)'; ctx.strokeText(f.text, fx, f.y); ctx.fillStyle = f.col; ctx.fillText(f.text, fx, f.y);
   }
   ctx.globalAlpha = 1;
@@ -950,16 +1033,35 @@ function step(now) {
   update(dt); render();
 }
 function frame(now) { step(now); requestAnimationFrame(frame); }
+function applyLang() {
+  document.querySelectorAll('[data-i]').forEach(el => { el.textContent = t(el.dataset.i); });
+  document.querySelectorAll('[data-ia]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.ia)); });
+  if (LG !== 'ko') $('brand').innerHTML = '<span class="tw">The Wisdom Tooth Wizard</span><span>×</span><span class="ap">압구정</span><img src="img/wordmark-light.png" alt="압구정 사랑이아프니">';
+  const sel = $('langSel');
+  sel.innerHTML = Object.keys(window.I18N).map(k => `<option value="${k}"${k === LG ? ' selected' : ''}>${window.I18N[k].lang}</option>`).join('');
+  sel.addEventListener('change', () => { store.set('stb.lang', sel.value); location.href = new URL(sel.value + '/', document.baseURI).href; });
+  fitTitle();
+}
+function fitTitle() {
+  const h = $('title'); if (!h || !h.clientWidth) return;
+  h.style.fontSize = '';
+  let fs = parseFloat(getComputedStyle(h).fontSize);
+  const lines = h.querySelectorAll('b,span');
+  const widest = () => Math.max(...[...lines].map(e => e.getBoundingClientRect().width));
+  while (fs > 24 && widest() > h.clientWidth) { fs -= 2; h.style.fontSize = fs + 'px'; }
+}
 function boot() {
+  applyLang();
   G.P = makePatient(1); G.P.m = { cut: false, nervous: false, hard: false, hook: false, gold: false };
   G.w = { phi: 0, jp: 0, jv: 0, jT: 1, acc: 0, L: .35, lift: 0 }; G.stage = 'demo';
-  $('bestStart').textContent = best ? `최고 기록 ${best.toLocaleString('ko-KR')}점` : '처음이라면 첫 환자부터 천천히';
+  $('bestStart').textContent = best ? t('bestRec', { n: NUM(best) }) : t('first');
   muteIcon(); hearts();
   resize(); update(0); render();
   if (window.ResizeObserver) new ResizeObserver(resize).observe(wrap); else window.addEventListener('resize', resize);
   requestAnimationFrame(frame);
   setInterval(() => { const now = performance.now(); if (document.visibilityState === 'visible' && now - lastAt > 30) step(now); }, 16);
-  (document.fonts && document.fonts.ready || Promise.resolve()).then(() => render());
+  (document.fonts && document.fonts.ready || Promise.resolve()).then(() => { fitTitle(); render(); });
+  window.addEventListener('resize', fitTitle);
 }
 boot();
 if (location.search.indexOf('debug') >= 0) { window.__G = G; window.__D = { nextPatient, makePatient, endGame, zap, crack, bleed, extract, enterPull, fail, finishSuction, evalCut, tipW, hearts, setCombo, drag, splats: () => splats, clear: () => { parts = []; floats = []; bolts = []; splats = []; } }; }
@@ -967,7 +1069,7 @@ try {
   const hot = window.claude && window.claude.hot;
   if (hot) {
     if (hot.snapshot) hot.snapshot(() => ({ best }));
-    const merge = d => { if (d && d.best > best) { best = d.best; $('bestStart').textContent = `최고 기록 ${best.toLocaleString('ko-KR')}점`; } };
+    const merge = d => { if (d && d.best > best) { best = d.best; $('bestStart').textContent = t('bestRec', { n: NUM(best) }); } };
     if (hot.ready) hot.ready(merge); else merge(hot.data);
   }
 } catch (e) {}
