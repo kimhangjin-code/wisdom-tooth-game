@@ -165,6 +165,8 @@ html.intl .pr.cl span{flex-basis:100%;font-size:11.5px}
 .pr:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .pr b{font-family:var(--fd),sans-serif;font-weight:var(--fdw);font-size:15px;line-height:1.15}
 .pr span{font-size:12px;opacity:.78;line-height:1.35}
+html:lang(ko) .pr span,html:lang(ko) .pmore,html:lang(ko) .rules span,html:lang(ko) .hint{word-break:keep-all;overflow-wrap:anywhere}
+.rank-top b.long{font-size:19px}
 .pr img{height:22px;width:auto}
 .pr svg{width:30px;height:21px}
 .pmore{font-size:12px;opacity:.55;margin-top:10px}
@@ -227,14 +229,14 @@ html.intl .pr.cl span{flex-basis:100%;font-size:11.5px}
       <div class="promo">
         <a class="pr yt" href="https://www.youtube.com/@thewisdomtoothwizard" target="_blank" rel="noopener">
           <svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" rx="5" fill="#ff0033"/><path d="M12 6l8 4.5-8 4.5z" fill="#fff"/></svg>
-          <b>The Wisdom Tooth Wizard</b><span data-i="ytSub">진짜 사랑니 발치 · 유튜브</span>
+          <b>The Wisdom Tooth Wizard</b><span data-i="ytSub">진짜 사랑니 발치 강의 · 유튜브</span>
         </a>
         <a class="pr cl" href="https://naver.me/x8DOKqUr" target="_blank" rel="noopener">
           <img src="img/mark.png" alt="" aria-hidden="true">
           <b data-i="clinic">압구정 사랑이아프니</b><span data-i="clinicSub">진짜 사랑니는 여기서 · 010-2804-0432</span>
         </a>
       </div>
-      <div class="pmore" data-i="madeBy">만든 곳: 압구정 사랑이아프니 · 구강악안면외과</div>
+      <div class="pmore" data-i="madeBy">만든 곳: 압구정사랑이아프니구강악안면외과치과의원</div>
     </div>
   </div>
 </div>
@@ -590,7 +592,7 @@ function endGame(why) {
   $('oScore').textContent = NUM(G.score); $('oNew').hidden = !isNew || G.score === 0;
   $('oPulled').textContent = G.pulled; $('oCombo').textContent = G.maxCombo; $('oPerf').textContent = G.perfects; $('oBleed').textContent = G.bled;
   let ri = 0; RANKS.forEach((r, i) => { if (G.pulled >= r[0]) ri = i; });
-  $('oRank').textContent = RANKS[ri][1]; G.rankName = RANKS[ri][1];
+  $('oRank').textContent = RANKS[ri][1]; $('oRank').classList.toggle('long', RANKS[ri][1].length > 14); G.rankName = RANKS[ri][1];
   const nx = RANKS[ri + 1];
   $('oNext').textContent = nx ? t('next', { rank: nx[1], n: nx[0] - G.pulled }) : t('top');
   $('oRankBar').style.width = (nx ? (G.pulled - RANKS[ri][0]) / (nx[0] - RANKS[ri][0]) * 100 : 100) + '%';
