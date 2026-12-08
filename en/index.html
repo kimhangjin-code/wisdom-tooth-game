@@ -360,7 +360,7 @@ function makePatient(n) {
   const rl = 150 + R() * 20, sp = R() * 6, hk = m.hook ? 16 : R() * 4;
   const T = { rl, tm: { x: -24 - sp, y: 64 + rl }, td: { x: 24 + sp + hk, y: 64 + rl - hk * .4 }, gold: m.gold, cracks: [] };
   const p = { n, m, wR, wL, T, need: Math.min(700, 220 + 22 * n) * (m.hard ? 1.45 : 1), time: Math.max(11, 22 - .6 * n), name: NAMES[(R() * NAMES.length) | 0], lim: n === 1 ? 560 : m.bleeder ? 370 : 470, vessel: null };
-  if (m.cut && n > 3 && R() < .65) { const side = R() < .5 ? -1 : 1, below = R() < .4; p.vessel = { x: side * (56 + R() * 10), y: below ? 84 : 40, r: 9, done: false }; m.vessel = true; }
+  if (m.cut && n > 3 && R() < .65) { p.vessel = { x: 52 + R() * 4, y: 48 + R() * 28, r: 7, done: false }; m.vessel = true; }
   if (m.cut) {
     p.cutBase = rad(-30 - R() * 8); p.base = rad(-8 - R() * 6); p.pl = { x: 0, y: 64 }; p.P = { x: 262, y: CREST + 6 };
     const o = rot(0, 64, p.cutBase); p.cutP = { x: p.P.x - o.x, y: p.P.y - o.y };
@@ -710,16 +710,21 @@ function extract() {
   AU.pop(); perfect ? AU.perfect() : AU.good(); buzz(perfect ? [20, 30, 40] : 25);
   G.wait = 1.05; G.after = nextPatient;
 }
+function cutOut(p, nextTooth) {
+  G.path = []; drag.on = false; AU.set(AU.drill, 0); G.inv = .5; G.combo = 0; G.clean = false; setCombo(); G.shake = 8;
+  if (nextTooth) { AU.crack(); buzz(60); loseHeart(t('sideTooth'), p.x, p.y - 30); }
+  else { float(p.x, p.y - 40, t('outside'), '#ffffff', 22); G.time = Math.max(0, G.time - 1); AU.miss(); buzz(30); }
+}
 function toCut(pt) { const P = G.P; return rot(pt.x - P.cutP.x, pt.y - P.cutP.y, -P.cutBase); }
 function evalCut() {
   const pts = G.path.map(toCut); G.path = []; AU.set(AU.drill, 0);
   if (pts.length < 2 || G.stage !== 'cut') return;
-  const left = pts.some(l => l.x < -44), right = pts.some(l => l.x > 44), ins = pts.filter(l => Math.abs(l.x) < 48);
+  const left = pts.some(l => l.x < -30), right = pts.some(l => l.x > 30), ins = pts.filter(l => Math.abs(l.x) < 42);
   const c = G.pose ? poseAt(0, 62) : { x: 200, y: CREST };
   if (!left || !right || ins.length < 2) { float(c.x, c.y - 60, t('cutFull'), '#ffffff', 20); AU.miss(); return; }
   const dev = ins.reduce((s, l) => s + Math.abs(l.y - 62), 0) / ins.length;
-  if (dev > 15) { float(c.x, c.y - 60, t('cutMiss'), '#ffffff', 22); G.time = Math.max(0, G.time - 1); AU.miss(); G.shake = 4; return; }
-  const perfect = dev < 6, bonus = perfect ? 80 : 40;
+  if (dev > 9) { float(c.x, c.y - 60, t('cutMiss'), '#ffffff', 22); G.time = Math.max(0, G.time - 1); AU.miss(); G.shake = 4; return; }
+  const perfect = dev < 3.5, bonus = perfect ? 80 : 40;
   G.score += bonus; setScore(true); if (perfect) G.perfects++;
   float(c.x, c.y - 70, perfect ? t('cutPerfect') : t('cutOk'), perfect ? '#ffe27a' : '#fff', perfect ? 30 : 24);
   float(c.x, c.y - 36, '+' + bonus, '#fff', 22);
@@ -760,7 +765,8 @@ const onMove = e => {
     for (let i = 1; i <= k; i++) G.path.push({ x: last.x + (p.x - last.x) * i / k, y: last.y + (p.y - last.y) * i / k });
     const l = toCut(p), V = G.P.vessel;
     if (V && !V.done && G.inv <= 0 && Math.hypot(l.x - V.x, l.y - V.y) < V.r + 3) { V.done = true; bleed(p, t('vessel')); return; }
-    if (Math.abs(l.x) < 50 && l.y > 30) {
+    if (Math.abs(l.y - 62) < 34 && Math.abs(l.x) > 46 && G.inv <= 0) { cutOut(p, l.x < 0); return; }
+    if (Math.abs(l.x) < 44 && l.y > 30) {
       AU.set(AU.drill, .22); if (R() < .6) burst(p.x, p.y, 2, '#ffe9a8', 200, 'spark', 400);
       if (l.y - 62 > 24 && G.inv <= 0) { G.path = []; AU.set(AU.drill, 0); zap(p, t('deep')); }
     } else AU.set(AU.drill, .04);
@@ -927,10 +933,10 @@ function render() {
   if (st === 'cut') {
     ctx.save(); ctx.translate(P.cutP.x, P.cutP.y); ctx.rotate(P.cutBase);
     ctx.strokeStyle = `rgba(255,255,255,${.65 + pulse * .35})`; ctx.lineWidth = 3; ctx.setLineDash([8, 7]); ctx.lineDashOffset = -G.t * 30;
-    ctx.beginPath(); ctx.moveTo(-74, 62); ctx.lineTo(74, 62); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-37, 62); ctx.lineTo(37, 62); ctx.stroke();
     ctx.strokeStyle = 'rgba(255,75,62,.55)'; ctx.lineWidth = 2; ctx.setLineDash([3, 6]);
-    ctx.beginPath(); ctx.moveTo(-50, 88); ctx.lineTo(50, 88); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = '#fff'; [-74, 74].forEach(x => { ctx.beginPath(); ctx.arc(x, 62, 5, 0, 7); ctx.fill(); });
+    ctx.beginPath(); ctx.moveTo(-40, 88); ctx.lineTo(40, 88); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#fff'; [-37, 37].forEach(x => { ctx.beginPath(); ctx.arc(x, 62, 4.5, 0, 7); ctx.fill(); });
     const V = P.vessel;
     if (V) {
       const pr = V.r * (V.done ? .8 : 1 + .2 * Math.sin(G.t * 7)), dir = V.y < 62 ? -1 : 1;
