@@ -781,15 +781,15 @@ for (const id of ['go', 'again']) {
   $(id).addEventListener('touchend', e => { e.preventDefault(); startGame(); });
 }
 $('share').addEventListener('click', () => {
-  const t = t('shareText', { score: NUM(G.score), n: G.pulled, rank: G.rankName || RANKS[0][1], url: SHARE_URL });
+  const msg = t('shareText', { score: NUM(G.score), n: G.pulled, rank: G.rankName || RANKS[0][1], url: SHARE_URL });
   const btn = $('share'), box = $('shareBox');
   const ok = () => { btn.textContent = t('copied'); };
   const legacy = () => {
-    box.value = t; box.hidden = false; box.focus(); box.select();
+    box.value = msg; box.hidden = false; box.focus(); box.select();
     let done = false; try { done = document.execCommand('copy'); } catch (e) {}
     if (done) ok(); else btn.textContent = t('longPress');
   };
-  try { navigator.clipboard.writeText(t).then(ok, legacy); } catch (e) { legacy(); }
+  try { navigator.clipboard.writeText(msg).then(ok, legacy); } catch (e) { legacy(); }
 });
 window.addEventListener('error', e => { const el = $('bestStart'); if (el) el.textContent = 'Error: ' + (e.message || '?'); });
 window.addEventListener('keydown', e => { if (e.target && e.target.tagName === 'SELECT') return; if ((e.key === ' ' || e.key === 'Enter') && G.mode !== 'play') { e.preventDefault(); startGame(); } });
