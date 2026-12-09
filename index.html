@@ -159,6 +159,8 @@ html.intl .pr.cl span{flex-basis:100%;font-size:11.5px}
 .rank .bar{height:8px;border-radius:8px;background:rgba(255,255,255,.15);margin-top:6px;overflow:hidden}
 .rank .bar i{display:block;height:100%;background:var(--gold);border-radius:8px}
 .share{pointer-events:auto;display:block;width:100%;max-width:340px;margin:10px auto 0;min-height:44px;border:1.5px solid rgba(255,255,255,.35);border-radius:14px;background:transparent;color:#fff;font:600 15px var(--fb),sans-serif;cursor:pointer}
+.saveimg{pointer-events:auto;display:block;margin:8px auto 0;color:var(--mint);font:600 14px var(--fb),sans-serif;text-decoration:underline}
+.saveimg[hidden]{display:none}
 #shareBox{display:block;width:100%;max-width:340px;margin:8px auto 0;height:64px;border-radius:10px;border:0;padding:8px;font:14px var(--fb),sans-serif;-webkit-user-select:text;user-select:text;resize:none}
 .promo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:340px;margin:14px auto 0}
 .pr{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 11px;border-radius:14px;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;text-align:left;min-height:84px}
@@ -227,6 +229,7 @@ html:lang(ko) .pr span,html:lang(ko) .pmore,html:lang(ko) .rules span,html:lang(
       </div>
       <button class="btn" id="again" data-i="again">한 판 더</button>
       <button class="share" id="share" data-i="share">내 점수 자랑하기 · 링크 복사</button>
+      <a class="saveimg" id="saveImg" hidden data-i="saveImg" download="wisdomtoothgame-score.jpg">점수 이미지 저장</a>
       <textarea id="shareBox" readonly hidden data-ia="shareAria"></textarea>
       <div class="promo">
         <a class="pr yt" href="https://www.youtube.com/@thewisdomtoothwizard" target="_blank" rel="noopener">
@@ -284,7 +287,7 @@ const t = (k, v) => {
 };
 const NUM = n => n.toLocaleString({ ar: 'en-US', hi: 'en-IN' }[LG] || LG);
 const cssv = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
-const FD = cssv('--fd') || '"Black Han Sans"', FDW = cssv('--fdw') || '400';
+const FD = cssv('--fd') || '"Black Han Sans"', FDW = cssv('--fdw') || '400', FB = cssv('--fb') || '"Gothic A1"';
 const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
 let best = store.get('stb.best', 0);
 
@@ -614,7 +617,7 @@ function startGame() {
   if (!cw) resize();
   Object.assign(G, { mode: 'play', score: 0, hearts: 3, n: 0, combo: 0, maxCombo: 0, perfects: 0, pulled: 0, inv: 0, slow: 1, slowT: 0, flash: 0, bled: 0, recHit: false, jk: null });
   parts = []; floats = []; bolts = []; splats = [];
-  $('shareBox').hidden = true; $('share').textContent = t('share');
+  $('shareBox').hidden = true; $('share').textContent = t('share'); { const a = $('saveImg'); a.hidden = true; if (a.href) { URL.revokeObjectURL(a.href); a.removeAttribute('href'); } } G.card = null;
   $('start').hidden = true; $('over').hidden = true; wrap.classList.remove('idle');
   hearts(); setScore(false); setCombo(); nextPatient();
   AU.init();
@@ -634,6 +637,7 @@ function endGame(why) {
   $('oNext').textContent = nx ? t('next', { rank: nx[1], n: nx[0] - G.pulled }) : t('top');
   $('oRankBar').style.width = (nx ? (G.pulled - RANKS[ri][0]) / (nx[0] - RANKS[ri][0]) * 100 : 100) + '%';
   wrap.classList.add('idle'); $('over').hidden = false; AU.over();
+  G.card = null; setTimeout(makeCard, 120);
   setTimeout(() => $('again').focus(), 50);
 }
 function loseHeart(msg, x, y) {
@@ -883,6 +887,14 @@ for (const id of ['go', 'again']) {
 }
 $('share').addEventListener('click', () => {
   const msg = t('shareText', { score: NUM(G.score), n: G.pulled, rank: G.rankName || RANKS[0][1], url: SHARE_URL });
+  const f = G.card;
+  if (f && navigator.canShare && navigator.share) {
+    let can = false; try { can = navigator.canShare({ files: [f] }); } catch (e) {}
+    if (can) { navigator.share({ files: [f], text: msg }).catch(e => { if (e && e.name !== 'AbortError') copyShare(msg); }); return; }
+  }
+  copyShare(msg);
+});
+function copyShare(msg) {
   const btn = $('share'), box = $('shareBox');
   const ok = () => { btn.textContent = t('copied'); };
   const legacy = () => {
@@ -891,7 +903,40 @@ $('share').addEventListener('click', () => {
     if (done) ok(); else btn.textContent = t('longPress');
   };
   try { navigator.clipboard.writeText(msg).then(ok, legacy); } catch (e) { legacy(); }
-});
+  if (G.card) { const a = $('saveImg'); if (!a.href) a.href = URL.createObjectURL(G.card); a.hidden = false; }
+}
+/* ---------- score card image (1080×1350) for sharing ---------- */
+function drawCard() {
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'); if (LG === 'ar') x.direction = 'rtl';
+  const bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0f6e67'); bg.addColorStop(1, '#042523'); x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  x.save(); x.translate(W / 2, 560);
+  for (let i = 0; i < 16; i++) { x.rotate(Math.PI / 8); x.beginPath(); x.moveTo(0, 0); x.lineTo(-80, -1000); x.lineTo(80, -1000); x.closePath(); x.fillStyle = i % 2 ? 'rgba(255,255,255,.05)' : 'rgba(255,200,61,.07)'; x.fill(); }
+  x.restore();
+  x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
+  const txt = (s, y, size, col, max = 960) => {
+    x.font = `${FDW} ${size}px ${FD}, sans-serif`; const m = x.measureText(s).width;
+    if (m > max) x.font = `${FDW} ${size * max / m}px ${FD}, sans-serif`;
+    x.lineWidth = size * .14; x.strokeStyle = 'rgba(0,0,0,.4)'; x.strokeText(s, W / 2, y); x.fillStyle = col; x.fillText(s, W / 2, y);
+  };
+  txt(TX.t1, 105, 66, '#ffffff'); txt(TX.t2, 190, 100, '#ffc83d');
+  x.save(); x.translate(W / 2, 520); x.scale(2.0, 2.0); x.translate(0, -95);
+  x.shadowColor = 'rgba(150,225,255,.9)'; x.shadowBlur = 70;
+  drawTooth(x, Object.assign({ rl: 40, tm: { x: 0, y: 110 } }, G.P && G.P.T, { gold: true, cracks: [] }), { roots: true, crown: true });
+  x.restore();
+  txt(NUM(G.score), 850, 180, '#ffffff');
+  txt(TX.sPulled + ' ' + G.pulled + '  ·  ' + (G.rankName || RANKS[0][1]), 975, 54, '#6ff0c4');
+  txt(TX.cardBeat, 1085, 62, '#ffc83d');
+  const url = 'wisdomtoothgame.com'; x.font = `700 46px ${FB}, sans-serif`;
+  const uw = x.measureText(url).width + 80; x.fillStyle = '#ffc83d';
+  x.beginPath(); x.roundRect ? x.roundRect((W - uw) / 2, 1200, uw, 86, 43) : x.rect((W - uw) / 2, 1200, uw, 86); x.fill();
+  x.fillStyle = '#3b2400'; x.direction = 'ltr'; x.fillText(url, W / 2, 1245);
+  return c;
+}
+function makeCard() {
+  if (G.mode !== 'over') return;
+  try { drawCard().toBlob(b => { if (b && G.mode === 'over') G.card = new File([b], 'wisdomtoothgame-score.jpg', { type: 'image/jpeg' }); }, 'image/jpeg', .9); } catch (e) {}
+}
 window.addEventListener('error', e => { const el = $('bestStart'); if (el) el.textContent = 'Error: ' + (e.message || '?'); });
 window.addEventListener('keydown', e => { if (e.target && e.target.tagName === 'SELECT') return; if ((e.key === ' ' || e.key === 'Enter') && G.mode !== 'play') { e.preventDefault(); startGame(); } });
 const muteIcon = () => { $('mute').innerHTML = AU.muted
