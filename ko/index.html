@@ -83,7 +83,10 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .score{font-family:var(--fd),sans-serif;font-weight:var(--fdw);font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
 .score.bump{animation:bump .35s}
 @keyframes bump{40%{transform:scale(1.25);color:var(--gold)}}
-.best{font-size:13px;opacity:.7;margin-top:2px}
+.best{font-size:13px;opacity:.7;margin-top:2px;white-space:nowrap}
+.best.close{opacity:1;color:var(--gold);font-weight:800}
+.best.rec{opacity:1;color:#7ff3ff;font-weight:800}
+.near{display:inline-block;background:rgba(255,255,255,.14);color:#ffe27a;font-weight:800;font-size:13px;padding:4px 12px;border-radius:99px;margin-bottom:8px}
 .ic{pointer-events:auto;justify-self:end;width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer}
 .ic:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .ic svg{width:22px;height:22px}
@@ -91,7 +94,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .tag{font-weight:800;font-size:15px;margin-right:2px}
 .tag.pop{animation:bump .4s}
 .chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.15);white-space:nowrap}
-.chip.gold{background:var(--gold);color:#3b2700}
+.chip.gold{background:linear-gradient(135deg,#f2fcff,#9fe3ff 55%,#dff6ff);color:#0b3550}
 .chip.warn{background:rgba(255,75,62,.85)}
 .combo{margin-left:auto;font-family:var(--fd),sans-serif;font-weight:var(--fdw);font-size:22px;color:var(--gold);white-space:nowrap}
 .combo.pop{animation:bump .35s}
@@ -213,6 +216,7 @@ html:lang(ko) .pr span,html:lang(ko) .pmore,html:lang(ko) .rules span,html:lang(
       <p class="over-k" id="overWhy"></p>
       <div class="big" id="oScore">0</div>
       <div class="newb" id="oNew" data-i="newBest" hidden>최고 기록 경신</div>
+      <div class="near" id="oNear" hidden></div>
       <div class="stats">
         <div><b id="oPulled">0</b><span data-i="sPulled">뽑은 사랑니</span></div>
         <div><b id="oCombo">0</b><span data-i="sCombo">최대 콤보</span></div>
@@ -334,6 +338,10 @@ const AU = {
   splash() { this.burst(.5, 380, .55, 'lowpass'); this.tone(150, .32, 'sine', .38, 42); this.burst(.22, 1600, .2); },
   beat() { this.tone(72, .13, 'sine', .34, 44); this.tone(64, .13, 'sine', .26, 40, .17); },
   coin(i) { this.tone(1046 + i * 140, .08, 'square', .05, 0, i * .05); },
+  gem(i) { this.tone(1568 + i * 190, .1, 'triangle', .07, 0, i * .045); },
+  jack() { [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => this.tone(f, .16, 'square', .055, 0, i * .06)); this.burst(.3, 6000, .12, 'highpass'); },
+  tap(m) { this.tone(820 + m * 150 + R() * 80, .05, 'square', .045); },
+  lucky() { [1319, 1568, 2093, 2637].forEach((f, i) => this.tone(f, .14, 'triangle', .14, 0, i * .05)); },
   over() { [392, 330, 262, 196].forEach((f, i) => this.tone(f, .32, 'triangle', .17, 0, i * .17)); },
   toggle() { this.muted = !this.muted; store.set('stb.mute', this.muted); if (this.master) this.master.gain.value = this.muted ? 0 : .55; }
 };
@@ -397,9 +405,26 @@ function part(c, path, fill, dark, x0, x1) {
 }
 function enamel(c, gold, y0, y1) {
   const g = c.createLinearGradient(-40, y0, 40, y1);
-  if (gold) { g.addColorStop(0, '#fff3bf'); g.addColorStop(.45, '#f6c443'); g.addColorStop(1, '#b8780e'); }
+  if (gold) { g.addColorStop(0, '#ffffff'); g.addColorStop(.35, '#e2f8ff'); g.addColorStop(.62, '#a3dcff'); g.addColorStop(1, '#5aa6e4'); }
   else { g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#e1e5ea'); }
   return g;
+}
+function facets(c) {
+  const pts = [[-50, -12], [-16, -22], [16, -22], [50, -12], [-30, 20], [0, 8], [30, 20], [-42, 66], [0, 42], [42, 66]];
+  const tris = [[0, 1, 4], [1, 5, 4], [1, 2, 5], [2, 6, 5], [2, 3, 6], [0, 4, 7], [4, 8, 7], [4, 5, 8], [5, 6, 8], [6, 9, 8], [6, 3, 9]];
+  c.save(); crownPath(c); c.clip();
+  tris.forEach((tr, i) => {
+    c.beginPath(); tr.forEach((k, j) => j ? c.lineTo(pts[k][0], pts[k][1]) : c.moveTo(pts[k][0], pts[k][1])); c.closePath();
+    c.fillStyle = ['rgba(255,255,255,.4)', 'rgba(110,180,255,.2)', 'rgba(255,255,255,.1)'][i % 3]; c.fill();
+    c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 1; c.stroke();
+  });
+  const x = ((G.t * 70) % 180) - 90, sg = c.createLinearGradient(x - 18, 0, x + 18, 0);
+  sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(.5, 'rgba(255,255,255,.6)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
+  c.fillStyle = sg; c.fillRect(-60, -40, 120, 110); c.restore();
+}
+function sparkle(c, x, y, r, a) {
+  if (a <= 0) return; c.save(); c.globalAlpha *= a; c.fillStyle = '#fff'; c.shadowColor = '#bff0ff'; c.shadowBlur = 8;
+  c.beginPath(); c.moveTo(x, y - r); c.quadraticCurveTo(x, y, x + r, y); c.quadraticCurveTo(x, y, x, y + r); c.quadraticCurveTo(x, y, x - r, y); c.quadraticCurveTo(x, y, x, y - r); c.fill(); c.restore();
 }
 function dentin(c, y0, y1) { const g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, '#fbf1da'); g.addColorStop(1, '#dfc597'); return g; }
 
@@ -418,10 +443,12 @@ function drawTooth(c, T, o) {
     }
   }
   if (o.crown) {
-    part(c, () => crownPath(c), enamel(c, T.gold, -26, 64), T.gold ? 'rgba(110,55,0,.35)' : 'rgba(40,55,80,.24)', -4, 54);
+    part(c, () => crownPath(c), enamel(c, T.gold, -26, 64), T.gold ? 'rgba(20,70,150,.32)' : 'rgba(40,55,80,.24)', -4, 54);
+    if (T.gold) facets(c);
     c.fillStyle = 'rgba(255,255,255,.75)'; c.beginPath(); c.ellipse(-27, 4, 7, 17, -.18, 0, 7); c.fill();
     c.fillStyle = 'rgba(255,255,255,.9)'; c.beginPath(); c.ellipse(-24, -14, 4, 3, 0, 0, 7); c.fill();
-    c.strokeStyle = 'rgba(120,100,80,.35)'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(-8, -12); c.quadraticCurveTo(0, -4, 8, -12); c.stroke();
+    if (!T.gold) { c.strokeStyle = 'rgba(120,100,80,.35)'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(-8, -12); c.quadraticCurveTo(0, -4, 8, -12); c.stroke(); }
+    else [[-40, -22], [36, -26], [46, 30], [-18, 42]].forEach(([x, y], i) => { const a = Math.sin(G.t * 3.2 + i * 1.7); sparkle(c, x, y, 3 + 7 * a, a); });
   }
 }
 
@@ -524,6 +551,15 @@ function hearts() {
 function setScore(add) {
   const el = $('score'); el.textContent = NUM(G.score);
   if (add) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+  recHud();
+}
+function recHud() {
+  const el = $('bestT');
+  if (!best) { el.textContent = t('best', { n: NUM(best) }); el.className = 'best'; return; }
+  if (G.score > best) {
+    el.textContent = t('onRec'); el.className = 'best rec';
+    if (!G.recHit && G.mode === 'play') { G.recHit = true; float(200, CREST - 250, t('recBreak'), '#7ff3ff', 38, 1.6); burst(200, CREST - 250, 30, '#7ff3ff', 500, 'spark', 400); AU.lucky(); buzz([20, 30, 20]); }
+  } else { const gap = best - G.score; el.textContent = t('toBest', { n: NUM(gap) }); el.className = 'best' + (gap <= best * .2 ? ' close' : ''); }
 }
 function setCombo() {
   const el = $('combo'); el.textContent = G.combo >= 2 ? t('combo', { n: G.combo }) : '';
@@ -531,6 +567,7 @@ function setCombo() {
 }
 function hintFor() {
   const P = G.P; if (!P) return '';
+  if (G.stage === 'jackpot') return G.jk && G.jk.t > 0 ? t('jpTap') : '';
   if (G.stage === 'suction') return t('hSuction');
   if (G.stage === 'cut') return P.vessel && !P.vessel.done ? t('hCutV') : t('hCut');
   if (G.stage === 'pull') return t('hPull');
@@ -577,17 +614,19 @@ let startedAt = 0;
 function startGame() {
   const now = Date.now(); if (now - startedAt < 600) return; startedAt = now;
   if (!cw) resize();
-  Object.assign(G, { mode: 'play', score: 0, hearts: 3, n: 0, combo: 0, maxCombo: 0, perfects: 0, pulled: 0, inv: 0, slow: 1, slowT: 0, flash: 0, bled: 0 });
+  Object.assign(G, { mode: 'play', score: 0, hearts: 3, n: 0, combo: 0, maxCombo: 0, perfects: 0, pulled: 0, inv: 0, slow: 1, slowT: 0, flash: 0, bled: 0, recHit: false, jk: null });
   parts = []; floats = []; bolts = []; splats = [];
   $('shareBox').hidden = true; $('share').textContent = t('share');
   $('start').hidden = true; $('over').hidden = true; wrap.classList.remove('idle');
-  $('bestT').textContent = t('best', { n: NUM(best) });
   hearts(); setScore(false); setCombo(); nextPatient();
   AU.init();
 }
 function endGame(why) {
   G.mode = 'over'; G.stage = 'idle'; AU.set(AU.grind, 0); AU.set(AU.drill, 0); AU.set(AU.slurp, 0);
-  const isNew = G.score > best; if (isNew) { best = G.score; store.set('stb.best', best); }
+  const isNew = G.score > best, gap = best - G.score;
+  $('oNear').hidden = !(!isNew && G.score > 0 && gap > 0 && gap <= best * .2);
+  if (!$('oNear').hidden) $('oNear').textContent = t('nearMiss', { n: NUM(gap) });
+  if (isNew) { best = G.score; store.set('stb.best', best); }
   $('overWhy').textContent = why || t('over');
   $('oScore').textContent = NUM(G.score); $('oNew').hidden = !isNew || G.score === 0;
   $('oPulled').textContent = G.pulled; $('oCombo').textContent = G.maxCombo; $('oPerf').textContent = G.perfects; $('oBleed').textContent = G.bled;
@@ -702,13 +741,70 @@ function extract() {
   G.slow = .3; G.slowT = .42; G.shake = 6; drag.on = false;
   burst(c.x, c.y, 30, perfect ? '#ffe27a' : '#ffffff', 520, 'spark', 500);
   burst(c.x, c.y + 40, 16, '#c9374a', 260);
-  if (P.m.gold) { burst(c.x, c.y, 24, '#ffc83d', 420, 'coin', 900); for (let i = 0; i < 5; i++) AU.coin(i); }
+  if (P.m.gold) { burst(c.x, c.y, 26, '#bff0ff', 440, 'gem', 900); burst(c.x, c.y, 14, '#ffffff', 380, 'gem', 900); for (let i = 0; i < 6; i++) AU.gem(i); }
   float(c.x, c.y - 70, perfect ? 'PERFECT!' : 'GOOD', perfect ? '#ffe27a' : '#ffffff', perfect ? 42 : 32, 1.2);
   float(c.x, c.y - 30, '+' + NUM(pts), '#ffffff', 26, 1.2);
   if (G.clean) float(c.x, c.y + 6, t('clean'), '#9ff5d6', 17, 1.2);
   if (G.combo >= 3 && G.combo % 3 === 0) float(200, CREST - 250, t('streak', { n: G.combo }), '#ffc83d', 36, 1.3);
   AU.pop(); perfect ? AU.perfect() : AU.good(); buzz(perfect ? [20, 30, 40] : 25);
-  G.wait = 1.05; G.after = nextPatient;
+  const jack = P.m.gold || (P.n >= 2 && R() < JACK_P);
+  G.wait = jack ? .85 : 1.05; G.after = jack ? startJackpot : nextPatient;
+}
+/* ---------- jackpot: random tap frenzy (always after a diamond tooth) ---------- */
+const JACK_P = .07, JACK_T = 3.2;
+const jackMult = J => Math.min(5, 1 + Math.floor(J.hist.length / 4));
+function startJackpot() {
+  if (G.mode !== 'play') return;
+  G.stage = 'jackpot'; G.jk = { t: JACK_T, end: 0, taps: 0, pts: 0, hist: [], mult: 1, bump: 0, intro: 1 };
+  drag.on = false; floats = []; G.flash = 1; G.flashCol = '130,225,255'; G.shake = 6;
+  AU.jack(); buzz([30, 40, 30]);
+}
+function jackTap(p) {
+  const J = G.jk; if (!J || J.t <= 0) return;
+  J.hist.push(G.t); J.mult = jackMult(J);
+  const lucky = R() < .04, v = (15 + G.P.n) * J.mult * (lucky ? 10 : 1);
+  J.taps++; J.pts += v; G.score += v; setScore(true); J.bump = 1;
+  burst(p.x, p.y, lucky ? 30 : 6, lucky ? '#ffe27a' : (R() < .5 ? '#bff0ff' : '#ffffff'), lucky ? 520 : 300, 'gem', 900);
+  float(p.x + (R() - .5) * 30, p.y - 24, '+' + NUM(v), lucky ? '#ffe27a' : '#ffffff', lucky ? 30 : 20, .6);
+  if (lucky) { float(200, CREST - 250, t('jpLucky'), '#ffe27a', 40, 1); G.flash = .8; G.flashCol = '255,220,90'; G.shake = 10; AU.lucky(); buzz([20, 20, 60]); }
+  else { AU.tap(J.mult); buzz(8); }
+}
+function updJackpot(dt) {
+  const J = G.jk; J.bump = Math.max(0, J.bump - dt * 6); J.intro = Math.max(0, J.intro - dt * 3);
+  while (J.hist.length && G.t - J.hist[0] > 1) J.hist.shift();
+  J.mult = jackMult(J);
+  if (J.t > 0) { J.t -= dt; if (J.t <= 0) { J.t = 0; J.end = 1.4; AU.perfect(); burst(200, CREST - 120, 40, '#bff0ff', 600, 'gem', 700); buzz([30, 30, 60]); } }
+  else { J.end -= dt; if (J.end <= 0) { G.jk = null; nextPatient(); } }
+}
+function drawJackpot(D, sx, sy) {
+  const J = G.jk, fade = J.t > 0 ? 1 : clamp(J.end / .4, 0, 1);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = `rgba(12,3,24,${.6 * fade})`; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.setTransform(D * S, 0, 0, D * S, D * (OX + sx), D * (OY + sy));
+  const cx = 200, cy = CREST - 120;
+  ctx.save(); ctx.globalAlpha = fade; ctx.translate(cx, cy); ctx.rotate(G.t * .5);
+  for (let i = 0; i < 12; i++) { ctx.rotate(Math.PI / 6); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-28, -420); ctx.lineTo(28, -420); ctx.closePath(); ctx.fillStyle = i % 2 ? 'rgba(160,230,255,.10)' : 'rgba(255,255,255,.06)'; ctx.fill(); }
+  ctx.restore();
+  const k = .8 * (1 + .12 * J.bump) * (1 - .55 * J.intro);
+  ctx.save(); ctx.globalAlpha = fade; ctx.translate(cx, cy); ctx.scale(k, k); ctx.rotate(Math.sin(G.t * 3) * .07); ctx.translate(0, -95);
+  ctx.shadowColor = 'rgba(150,225,255,.95)'; ctx.shadowBlur = (20 + 14 * J.bump) * S * D;
+  drawTooth(ctx, Object.assign({}, G.P.T, { gold: true, cracks: [] }), { roots: true, crown: true }); ctx.restore();
+  const txt = (s, y, size, col) => {
+    ctx.font = `${FDW} ${size}px ${FD}, sans-serif`; let w = ctx.measureText(s).width;
+    if (w > 370) { ctx.font = `${FDW} ${size * 370 / w}px ${FD}, sans-serif`; }
+    ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(20,4,30,.92)'; ctx.strokeText(s, cx, y); ctx.fillStyle = col; ctx.fillText(s, cx, y);
+  };
+  ctx.save(); ctx.globalAlpha = fade; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  if (J.t > 0) {
+    txt(t('jpTitle'), CREST + 45, 46 * (1 + .25 * J.intro), '#ffe27a');
+    txt(t('jpTap'), CREST + 90, 22, '#ffffff');
+    txt('×' + J.mult, CREST + 152, 54 + 10 * J.bump, ['#ffffff', '#ffffff', '#bff0ff', '#7ff3ff', '#ffe27a', '#ff9a4a'][J.mult]);
+    txt('+' + NUM(J.pts), CREST + 205, 28, '#bff0ff');
+    ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(80, CREST + 236, 240, 12);
+    ctx.fillStyle = J.t < 1 ? '#ff6a5a' : '#7ff3ff'; ctx.fillRect(80, CREST + 236, 240 * J.t / JACK_T, 12);
+  } else {
+    txt(t('jpEnd', { n: NUM(J.pts) }), CREST + 60, 50, '#7ff3ff');
+  }
+  ctx.restore();
 }
 function cutOut(p, nextTooth) {
   G.path = []; drag.on = false; AU.set(AU.drill, 0); G.inv = .5; G.combo = 0; G.clean = false; setCombo(); G.shake = 8;
@@ -741,6 +837,7 @@ const onDown = e => {
   if (G.mode !== 'play') return;
   e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (err) {}
   AU.init();
+  if (G.stage === 'jackpot') { jackTap(toWorld(e)); return; }
   const sp = toScreen(e); drag.sx = sp.x; drag.sy = sp.y;
   const p = toWorld(e); drag.on = true; drag.x = drag.x0 = p.x; drag.y = p.y; drag.samples = [{ x: p.x, y: p.y, t: performance.now() }];
   if (G.w) { drag.phi0 = G.w.phi; G.w.ptgt = G.w.phi; }
@@ -859,6 +956,7 @@ function update(dt) {
     AU.set(AU.slurp, drag.on ? Math.min(.26, G.slurpV * .3) : 0, 700 + G.slurpV * 500);
     G.slurpV *= Math.exp(-8 * dt);
   } else AU.set(AU.slurp, 0);
+  if (G.stage === 'jackpot') updJackpot(dt);
   if (G.stage === 'settle') { G.st += gdt / .35; if (G.st >= 1) G.stage = 'wiggle'; }
   if (['wiggle', 'pull', 'demo'].includes(G.stage)) wiggle(gdt);
   if (G.stage === 'pull') G.pullT += gdt;
@@ -871,7 +969,7 @@ function update(dt) {
 }
 function computePose() {
   const P = G.P, w = G.w;
-  if (G.stage === 'wait' && G.pose) return;
+  if ((G.stage === 'wait' || G.stage === 'jackpot') && G.pose) return;
   const st = G.stage === 'suction' ? G.prevStage : G.stage;
   if (st === 'cut') G.pose = { x: P.cutP.x, y: P.cutP.y, ang: P.cutBase, pl: { x: 0, y: 0 }, crown: true };
   else if (st === 'settle') { const e = 1 - Math.pow(1 - G.st, 3); G.pose = { x: P.P.x, y: P.P.y, ang: lerp(P.cutBase, P.base, e), pl: P.pl, crown: false }; }
@@ -893,7 +991,7 @@ function render() {
   ctx.shadowBlur = 0; ctx.setLineDash([9, 15]); ctx.lineDashOffset = -G.t * (50 + pz * 220); ctx.strokeStyle = 'rgba(255,255,235,.9)'; ctx.lineWidth = 2.2; ctx.stroke();
   ctx.setLineDash([]); ctx.restore();
   const pose = G.pose, w = G.w, st = G.stage === 'suction' ? G.prevStage : G.stage;
-  const inMouth = pose && G.stage !== 'fly';
+  const inMouth = pose && G.stage !== 'fly' && G.stage !== 'jackpot';
   if (inMouth && (st === 'wiggle' || st === 'pull' || st === 'demo' || (st === 'wait' && w.L > 0))) {
     ctx.save(); ctx.translate(P.P.x, P.P.y); ctx.rotate(pose.ang); ctx.translate(-pose.pl.x, -pose.pl.y);
     ctx.globalAlpha = clamp(w.L * 1.4, 0, .85); ctx.scale(1.05, 1.02); rootPath(ctx, P.T); ctx.fillStyle = '#4a1520'; ctx.fill(); ctx.restore();
@@ -978,10 +1076,12 @@ function render() {
     ctx.moveTo(P.P.x - 56 + a, y - 13); ctx.lineTo(P.P.x - 70 + a, y); ctx.lineTo(P.P.x - 56 + a, y + 13);
     ctx.moveTo(P.P.x + 56 + a, y - 13); ctx.lineTo(P.P.x + 70 + a, y); ctx.lineTo(P.P.x + 56 + a, y + 13); ctx.stroke(); ctx.restore();
   }
+  if (G.stage === 'jackpot' && G.jk) drawJackpot(D, sx, sy);
   for (const p of parts) {
     ctx.globalAlpha = clamp(p.life * 2, 0, 1); ctx.fillStyle = p.col; ctx.strokeStyle = p.col;
     if (p.type === 'spark') { ctx.lineWidth = p.size * .8; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * .03, p.y - p.vy * .03); ctx.stroke(); }
     else if (p.type === 'blood') { const sp = Math.hypot(p.vx, p.vy); ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(Math.atan2(p.vy, p.vx)); ctx.beginPath(); ctx.ellipse(0, 0, p.size * (1 + Math.min(2.2, sp / 450)), p.size, 0, 0, 7); ctx.fill(); ctx.restore(); }
+    else if (p.type === 'gem') { const s = p.size * 1.5; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.life * 8); ctx.beginPath(); ctx.moveTo(0, -s * 1.3); ctx.lineTo(s, 0); ctx.lineTo(0, s * 1.3); ctx.lineTo(-s, 0); ctx.closePath(); ctx.fill(); ctx.restore(); }
     else if (p.type === 'coin') { ctx.beginPath(); ctx.ellipse(p.x, p.y, p.size * 1.8, p.size * 1.8 * Math.abs(Math.sin(p.life * 12)), 0, 0, 7); ctx.fill(); }
     else { ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, 7); ctx.fill(); }
   }
@@ -1074,7 +1174,7 @@ function boot() {
   window.addEventListener('resize', fitTitle);
 }
 boot();
-if (location.search.indexOf('debug') >= 0) { window.__G = G; window.__D = { AU, setScore, geo: () => ({ S, OX, OY }), suck, nextPatient, makePatient, endGame, zap, crack, bleed, extract, enterPull, fail, finishSuction, evalCut, tipW, hearts, setCombo, drag, splats: () => splats, clear: () => { parts = []; floats = []; bolts = []; splats = []; } }; }
+if (location.search.indexOf('debug') >= 0) { window.__G = G; window.__D = { AU, setScore, geo: () => ({ S, OX, OY }), suck, nextPatient, makePatient, endGame, zap, crack, bleed, extract, enterPull, fail, startJackpot, jackTap, finishSuction, evalCut, tipW, hearts, setCombo, drag, splats: () => splats, clear: () => { parts = []; floats = []; bolts = []; splats = []; } }; }
 try {
   const hot = window.claude && window.claude.hot;
   if (hot) {
