@@ -751,7 +751,7 @@ function extract() {
   G.wait = jack ? .85 : 1.05; G.after = jack ? startJackpot : nextPatient;
 }
 /* ---------- jackpot: random tap frenzy (always after a diamond tooth) ---------- */
-const JACK_P = .07, JACK_T = 3.2;
+const JACK_P = .07, JACK_T = 3.2; let luckyNext = false;
 const jackMult = J => Math.min(5, 1 + Math.floor(J.hist.length / 4));
 function startJackpot() {
   if (G.mode !== 'play') return;
@@ -762,8 +762,8 @@ function startJackpot() {
 function jackTap(p) {
   const J = G.jk; if (!J || J.t <= 0) return;
   J.hist.push(G.t); J.mult = jackMult(J);
-  const lucky = R() < .04, v = (15 + G.P.n) * J.mult * (lucky ? 10 : 1);
-  J.taps++; J.pts += v; G.score += v; setScore(true); J.bump = 1;
+  const lucky = R() < .04 || luckyNext, v = (15 + G.P.n) * J.mult * (lucky ? 10 : 1);
+  luckyNext = false; J.taps++; J.pts += v; G.score += v; setScore(true); J.bump = 1;
   burst(p.x, p.y, lucky ? 30 : 6, lucky ? '#ffe27a' : (R() < .5 ? '#bff0ff' : '#ffffff'), lucky ? 520 : 300, 'gem', 900);
   float(p.x + (R() - .5) * 30, p.y - 24, '+' + NUM(v), lucky ? '#ffe27a' : '#ffffff', lucky ? 30 : 20, .6);
   if (lucky) { float(200, CREST - 250, t('jpLucky'), '#ffe27a', 40, 1); G.flash = .8; G.flashCol = '255,220,90'; G.shake = 10; AU.lucky(); buzz([20, 20, 60]); }
@@ -1174,7 +1174,7 @@ function boot() {
   window.addEventListener('resize', fitTitle);
 }
 boot();
-if (location.search.indexOf('debug') >= 0) { window.__G = G; window.__D = { AU, setScore, geo: () => ({ S, OX, OY }), suck, nextPatient, makePatient, endGame, zap, crack, bleed, extract, enterPull, fail, startJackpot, jackTap, finishSuction, evalCut, tipW, hearts, setCombo, drag, splats: () => splats, clear: () => { parts = []; floats = []; bolts = []; splats = []; } }; }
+if (location.search.indexOf('debug') >= 0) { window.__G = G; window.__D = { AU, setScore, geo: () => ({ S, OX, OY }), suck, nextPatient, makePatient, endGame, zap, crack, bleed, extract, enterPull, fail, startJackpot, jackTap, lucky: () => { luckyNext = true; }, patientHud, finishSuction, evalCut, tipW, hearts, setCombo, drag, splats: () => splats, clear: () => { parts = []; floats = []; bolts = []; splats = []; } }; }
 try {
   const hot = window.claude && window.claude.hot;
   if (hot) {
