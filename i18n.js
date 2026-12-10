@@ -27,6 +27,7 @@ ko: {
   yank: "덜 흔들고 당겼다! 피 팍!", vessel: "혈관을 건드렸다! 피 팍!", deep: "너무 깊어!", hard: "너무 세게 흔들었다! 피 팍!",
   timeout: "시간 초과!",
   cardBeat: "이 점수, 이길 수 있어?", saveImg: "점수 이미지 저장",
+  linkFb: "여기서는 링크가 열리지 않아요. 아래 주소를 복사하거나 검색해 주세요: {name}", copyLink: "주소 복사",
   shareText: "사랑니 뽑기왕 {score}점! 사랑니 {n}개 뽑고 '{rank}' 등급.\n너도 뽑아봐 → {url}",
   copied: "복사했어요! 카톡에 붙여넣기", longPress: "아래 글을 길게 눌러 복사하세요",
   names: ["김○○", "이○○", "박○○", "최○○", "정○○", "강○○", "조○○", "윤○○", "장○○", "임○○", "한○○", "오○○", "서○○", "신○○", "권○○", "황○○"]
@@ -58,6 +59,7 @@ en: {
   yank: "Pulled too early! Blood!", vessel: "Hit a vessel! Blood!", deep: "Too deep!", hard: "Rocked too hard! Blood!",
   timeout: "Time's up!",
   cardBeat: "Can you beat this?", saveImg: "Save score image",
+  linkFb: "Links can't open here. Copy the address below or search for: {name}", copyLink: "Copy link",
   shareText: "I scored {score} in Wisdom Tooth Extraction King! Pulled {n} teeth and ranked '{rank}'.\nYour turn → {url}",
   copied: "Copied! Paste it anywhere", longPress: "Press and hold the text below to copy",
   names: ["Smith", "Johnson", "Brown", "Lee", "Garcia", "Miller", "Davis", "Wilson", "Taylor", "Clark"]
@@ -89,6 +91,7 @@ es: {
   yank: "¡Tiraste antes de tiempo! ¡Sangre!", vessel: "¡Tocaste un vaso! ¡Sangre!", deep: "¡Muy hondo!", hard: "¡Demasiado fuerte! ¡Sangre!",
   timeout: "¡Se acabó el tiempo!",
   cardBeat: "¿Puedes superarlo?", saveImg: "Guardar imagen",
+  linkFb: "Aquí no se pueden abrir enlaces. Copia la dirección o busca: {name}", copyLink: "Copiar enlace",
   shareText: "¡{score} puntos en Rey Extractor! Saqué {n} muelas y llegué a '{rank}'.\nTe toca → {url}",
   copied: "¡Copiado! Pégalo donde quieras", longPress: "Mantén pulsado el texto de abajo para copiarlo",
   names: ["García", "López", "Martínez", "Sánchez", "Pérez", "Gómez", "Ruiz", "Díaz", "Moreno", "Romero"]
@@ -120,6 +123,7 @@ pt: {
   yank: "Puxaste cedo demais! Sangue!", vessel: "Tocaste num vaso! Sangue!", deep: "Fundo demais!", hard: "Com força demais! Sangue!",
   timeout: "Acabou o tempo!",
   cardBeat: "Consegue bater isto?", saveImg: "Guardar imagem",
+  linkFb: "Aqui não é possível abrir ligações. Copie o endereço ou pesquise: {name}", copyLink: "Copiar ligação",
   shareText: "{score} pontos no Rei da Extração! Arranquei {n} dentes e cheguei a '{rank}'.\nAgora tu → {url}",
   copied: "Copiado! Cola onde quiseres", longPress: "Mantém premido o texto abaixo para copiar",
   names: ["Silva", "Santos", "Ferreira", "Pereira", "Costa", "Oliveira", "Rodrigues", "Martins", "Sousa", "Gomes"]
@@ -151,6 +155,7 @@ ja: {
   yank: "揺らし足りないのに抜いた！ブシャッ！", vessel: "血管に触れた！ブシャッ！", deep: "深すぎ！", hard: "強く揺らしすぎ！ブシャッ！",
   timeout: "時間切れ！",
   cardBeat: "この点数、超えられる？", saveImg: "スコア画像を保存",
+  linkFb: "ここではリンクを開けません。下のアドレスをコピーするか、「{name}」で検索してください。", copyLink: "アドレスをコピー",
   shareText: "親知らず 抜歯キングで{score}点！親知らずを{n}本抜いて「{rank}」ランク。\nキミも抜いてみて → {url}",
   copied: "コピーしました！好きな所に貼り付けてね", longPress: "下の文章を長押ししてコピーしてね",
   names: ["佐藤さん", "鈴木さん", "高橋さん", "田中さん", "伊藤さん", "渡辺さん", "山本さん", "中村さん", "小林さん", "加藤さん"]
@@ -182,6 +187,7 @@ zh: {
   yank: "没摇松就拔！血喷了！", vessel: "碰到血管！血喷了！", deep: "太深了！", hard: "摇太猛！血喷了！",
   timeout: "时间到！",
   cardBeat: "你能超过我吗？", saveImg: "保存成绩图片",
+  linkFb: "此处无法打开链接。请复制下方地址，或搜索：{name}", copyLink: "复制链接",
   shareText: "我在智齿拔牙王拿了 {score} 分！拔了 {n} 颗智齿，等级「{rank}」。\n你也来拔 → {url}",
   copied: "已复制！粘贴到任何地方", longPress: "长按下面的文字复制",
   names: ["小王", "小李", "小张", "小刘", "小陈", "小杨", "小赵", "小黄", "小周", "小吴"]
@@ -213,6 +219,7 @@ de: {
   yank: "Zu früh gezogen! Blut!", vessel: "Gefäß getroffen! Blut!", deep: "Zu tief!", hard: "Zu fest gewackelt! Blut!",
   timeout: "Zeit abgelaufen!",
   cardBeat: "Schaffst du mehr?", saveImg: "Bild speichern",
+  linkFb: "Links lassen sich hier nicht öffnen. Kopiere die Adresse oder suche nach: {name}", copyLink: "Link kopieren",
   shareText: "{score} Punkte beim Weisheitszahn-Ziehkönig! {n} Zähne gezogen, Rang '{rank}'.\nJetzt du → {url}",
   copied: "Kopiert! Überall einfügen", longPress: "Text unten gedrückt halten zum Kopieren",
   names: ["Müller", "Schmidt", "Schneider", "Fischer", "Weber", "Meyer", "Wagner", "Becker", "Hoffmann", "Koch"]
@@ -244,6 +251,7 @@ fr: {
   yank: "Tiré trop tôt ! Ça gicle !", vessel: "Vaisseau touché ! Ça gicle !", deep: "Trop profond !", hard: "Trop fort ! Ça gicle !",
   timeout: "Temps écoulé !",
   cardBeat: "Tu peux faire mieux ?", saveImg: "Enregistrer l'image",
+  linkFb: "Impossible d'ouvrir les liens ici. Copie l'adresse ou recherche : {name}", copyLink: "Copier le lien",
   shareText: "{score} points au Roi de l'Extraction ! {n} dents arrachées, rang « {rank} ».\nÀ toi → {url}",
   copied: "Copié ! Colle-le où tu veux", longPress: "Appuie longuement sur le texte ci-dessous pour copier",
   names: ["Martin", "Bernard", "Dubois", "Thomas", "Robert", "Richard", "Petit", "Durand", "Leroy", "Moreau"]
@@ -275,6 +283,7 @@ it: {
   yank: "Tirato troppo presto! Sangue!", vessel: "Vaso toccato! Sangue!", deep: "Troppo a fondo!", hard: "Troppo forte! Sangue!",
   timeout: "Tempo scaduto!",
   cardBeat: "Riesci a battermi?", saveImg: "Salva immagine",
+  linkFb: "Qui i link non si aprono. Copia l'indirizzo o cerca: {name}", copyLink: "Copia link",
   shareText: "{score} punti a Re dell'Estrazione! Ho estratto {n} denti, grado '{rank}'.\nTocca a te → {url}",
   copied: "Copiato! Incollalo dove vuoi", longPress: "Tieni premuto il testo qui sotto per copiarlo",
   names: ["Rossi", "Russo", "Ferrari", "Esposito", "Bianchi", "Romano", "Colombo", "Ricci", "Marino", "Greco"]
@@ -306,6 +315,7 @@ id: {
   yank: "Dicabut terlalu dini! Darah!", vessel: "Kena pembuluh! Darah!", deep: "Terlalu dalam!", hard: "Goyang terlalu keras! Darah!",
   timeout: "Waktu habis!",
   cardBeat: "Bisa kalahkan skor ini?", saveImg: "Simpan gambar skor",
+  linkFb: "Tautan tidak bisa dibuka di sini. Salin alamat di bawah atau cari: {name}", copyLink: "Salin tautan",
   shareText: "Skorku {score} di Raja Cabut Gigi Bungsu! Cabut {n} gigi, peringkat '{rank}'.\nGiliranmu → {url}",
   copied: "Tersalin! Tempel di mana saja", longPress: "Tekan lama teks di bawah untuk menyalin",
   names: ["Budi", "Siti", "Agus", "Dewi", "Rina", "Andi", "Putri", "Joko", "Wati", "Eko"]
@@ -337,6 +347,7 @@ ms: {
   yank: "Cabut terlalu awal! Darah!", vessel: "Kena salur darah! Darah!", deep: "Terlalu dalam!", hard: "Goyang terlalu kuat! Darah!",
   timeout: "Masa tamat!",
   cardBeat: "Boleh kalahkan skor ini?", saveImg: "Simpan imej skor",
+  linkFb: "Pautan tidak boleh dibuka di sini. Salin alamat di bawah atau cari: {name}", copyLink: "Salin pautan",
   shareText: "Skor saya {score} dalam Raja Cabut Gigi Bongsu! Cabut {n} gigi, pangkat '{rank}'.\nGiliran kamu → {url}",
   copied: "Disalin! Tampal di mana-mana", longPress: "Tekan lama teks di bawah untuk menyalin",
   names: ["Ahmad", "Siti", "Aisyah", "Hafiz", "Nurul", "Farid", "Amin", "Zara", "Faizal", "Liyana"]
@@ -368,6 +379,7 @@ vi: {
   yank: "Nhổ quá sớm! Máu phun!", vessel: "Chạm mạch máu! Máu phun!", deep: "Quá sâu!", hard: "Lắc quá mạnh! Máu phun!",
   timeout: "Hết giờ!",
   cardBeat: "Bạn vượt qua được không?", saveImg: "Lưu ảnh điểm",
+  linkFb: "Không thể mở liên kết ở đây. Hãy sao chép địa chỉ bên dưới hoặc tìm: {name}", copyLink: "Sao chép liên kết",
   shareText: "Mình được {score} điểm trong Vua Nhổ Răng Khôn! Nhổ {n} răng, cấp '{rank}'.\nĐến lượt bạn → {url}",
   copied: "Đã sao chép! Dán ở bất cứ đâu", longPress: "Nhấn giữ đoạn chữ bên dưới để sao chép",
   names: ["anh Nam", "chị Lan", "anh Minh", "chị Hoa", "anh Tuấn", "chị Mai", "anh Hùng", "chị Thảo", "anh Dũng", "chị Linh"]
@@ -399,6 +411,7 @@ ar: {
   yank: "سحبت مبكرًا! دم!", vessel: "لمست وعاءً دمويًا! دم!", deep: "عميق جدًا!", hard: "حرّكت بقوة! دم!",
   timeout: "انتهى الوقت!",
   cardBeat: "هل تستطيع التغلب على هذا؟", saveImg: "حفظ صورة النتيجة",
+  linkFb: "لا يمكن فتح الروابط هنا. انسخ العنوان أدناه أو ابحث عن: {name}", copyLink: "نسخ الرابط",
   shareText: "حصلت على {score} نقطة في ملك الخلع! خلعت {n} أضراس ووصلت إلى رتبة '{rank}'.\nدورك → {url}",
   copied: "تم النسخ! الصقه في أي مكان", longPress: "اضغط مطولًا على النص بالأسفل لنسخه",
   names: ["أحمد", "محمد", "فاطمة", "ليلى", "عمر", "سارة", "يوسف", "نور", "خالد", "مريم"]
@@ -430,6 +443,7 @@ th: {
   yank: "ถอนเร็วไป! เลือดพุ่ง!", vessel: "โดนเส้นเลือด! เลือดพุ่ง!", deep: "ลึกเกินไป!", hard: "โยกแรงเกินไป! เลือดพุ่ง!",
   timeout: "หมดเวลา!",
   cardBeat: "ทำคะแนนเกินนี้ได้ไหม?", saveImg: "บันทึกรูปคะแนน",
+  linkFb: "เปิดลิงก์ที่นี่ไม่ได้ คัดลอกที่อยู่ด้านล่างหรือค้นหา: {name}", copyLink: "คัดลอกลิงก์",
   shareText: "ได้ {score} คะแนนในราชาถอนฟันคุด! ถอนไป {n} ซี่ ได้ระดับ '{rank}'\nตาเธอแล้ว → {url}",
   copied: "คัดลอกแล้ว! วางได้ทุกที่", longPress: "กดค้างที่ข้อความด้านล่างเพื่อคัดลอก",
   names: ["คุณสมชาย", "คุณสมหญิง", "คุณมานี", "คุณมานะ", "คุณวิชัย", "คุณสุดา", "คุณปิติ", "คุณชูใจ", "คุณอนันต์", "คุณพร"]
@@ -461,6 +475,7 @@ hi: {
   yank: "जल्दी खींच लिया! खून!", vessel: "खून की नली कट गई! खून!", deep: "बहुत गहरा!", hard: "बहुत ज़ोर से हिलाया! खून!",
   timeout: "समय खत्म!",
   cardBeat: "क्या आप इसे हरा सकते हैं?", saveImg: "स्कोर इमेज सेव करें",
+  linkFb: "यहाँ लिंक नहीं खुलते। नीचे दिया पता कॉपी करें या खोजें: {name}", copyLink: "लिंक कॉपी करें",
   shareText: "अक्ल दाढ़ उखाड़ू बादशाह में मेरे {score} पॉइंट! {n} दाँत निकाले, रैंक '{rank}'।\nअब तुम्हारी बारी → {url}",
   copied: "कॉपी हो गया! कहीं भी पेस्ट करें", longPress: "कॉपी करने के लिए नीचे का टेक्स्ट दबाकर रखें",
   names: ["शर्मा जी", "वर्मा जी", "गुप्ता जी", "सिंह जी", "पटेल जी", "कुमार जी", "जोशी जी", "मेहता जी", "यादव जी", "राव जी"]
