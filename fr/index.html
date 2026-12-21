@@ -24,7 +24,8 @@
 <link rel="alternate" hreflang="es" href="https://wisdomtoothgame.com/es/">
 <link rel="alternate" hreflang="pt" href="https://wisdomtoothgame.com/pt/">
 <link rel="alternate" hreflang="ja" href="https://wisdomtoothgame.com/ja/">
-<link rel="alternate" hreflang="zh" href="https://wisdomtoothgame.com/zh/">
+<link rel="alternate" hreflang="zh-Hans" href="https://wisdomtoothgame.com/zh/">
+<link rel="alternate" hreflang="zh-Hant" href="https://wisdomtoothgame.com/tw/">
 <link rel="alternate" hreflang="de" href="https://wisdomtoothgame.com/de/">
 <link rel="alternate" hreflang="fr" href="https://wisdomtoothgame.com/fr/">
 <link rel="alternate" hreflang="it" href="https://wisdomtoothgame.com/it/">
@@ -42,19 +43,20 @@
   if (f && I[f]) l = f;
   if (!l) { var q = location.search.match(/[?&]lang=([a-z]{2})/); if (q && I[q[1]]) l = q[1]; }
   if (!l) { try { var s = JSON.parse(localStorage.getItem('stb.lang')); if (s && I[s]) l = s; } catch (e) {} }
-  if (!l) { var a = navigator.languages || [navigator.language || 'en']; for (var i = 0; i < a.length && !l; i++) { var c = String(a[i]).toLowerCase().slice(0, 2); if (I[c]) l = c; } }
+  if (!l) { var a = navigator.languages || [navigator.language || 'en']; for (var i = 0; i < a.length && !l; i++) { var full = String(a[i]).toLowerCase(), c = full.slice(0, 2); if (c === 'zh' && /hant|tw|hk|mo/.test(full) && I.tw) c = 'tw'; if (I[c]) l = c; } }
   l = l || 'en';
   var F = {
     ko: ['Black Han Sans', 400, 'Gothic A1', 'family=Black+Han+Sans&family=Gothic+A1:wght@400;600;800'],
     ja: ['M PLUS Rounded 1c', 800, 'M PLUS Rounded 1c', 'family=M+PLUS+Rounded+1c:wght@400;700;800'],
     zh: ['Noto Sans SC', 900, 'Noto Sans SC', 'family=Noto+Sans+SC:wght@400;600;900'],
+    tw: ['Noto Sans TC', 900, 'Noto Sans TC', 'family=Noto+Sans+TC:wght@400;600;900'],
     ar: ['Cairo', 900, 'Cairo', 'family=Cairo:wght@400;600;800;900'],
     th: ['Kanit', 700, 'Kanit', 'family=Kanit:wght@400;600;700'],
     hi: ['Baloo 2', 800, 'Baloo 2', 'family=Baloo+2:wght@400;600;800']
   }, ff = F[l] || ['Be Vietnam Pro', 900, 'Be Vietnam Pro', 'family=Be+Vietnam+Pro:wght@400;600;800;900'];
   var k = document.createElement('link'); k.rel = 'stylesheet'; k.href = 'https://fonts.googleapis.com/css2?' + ff[3] + '&display=swap'; document.head.appendChild(k);
   d.style.setProperty('--fd', '"' + ff[0] + '"'); d.style.setProperty('--fdw', ff[1]); d.style.setProperty('--fb', '"' + ff[2] + '"');
-  d.lang = l === 'zh' ? 'zh-CN' : l === 'pt' ? 'pt-BR' : l; d.dir = l === 'ar' ? 'rtl' : 'ltr';
+  d.lang = l === 'zh' ? 'zh-CN' : l === 'tw' ? 'zh-TW' : l === 'pt' ? 'pt-BR' : l; d.dir = l === 'ar' ? 'rtl' : 'ltr';
   if (l !== 'ko') d.classList.add('intl');
   document.title = I[l].name; window.LG = l;
 })();
@@ -299,7 +301,7 @@ const t = (k, v) => {
   if (LG === 'fr') s = s.replace(/ ([!?:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
   return s;
 };
-const NUM = n => n.toLocaleString({ ar: 'en-US', hi: 'en-IN' }[LG] || LG);
+const NUM = n => n.toLocaleString({ ar: 'en-US', hi: 'en-IN', tw: 'zh-TW' }[LG] || LG);
 const cssv = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
 const FD = cssv('--fd') || '"Black Han Sans"', FDW = cssv('--fdw') || '400', FB = cssv('--fb') || '"Gothic A1"';
 const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
