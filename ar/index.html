@@ -115,6 +115,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .overlay{position:absolute;inset:0;display:flex;flex-direction:column;padding:20px 16px calc(22px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(18,4,9,0) 25%,rgba(18,4,9,.86) 62%);overflow-y:auto;touch-action:pan-y}
 .card{text-align:center;margin-top:auto}
 #over{background:linear-gradient(rgba(18,4,9,.25),rgba(18,4,9,.9) 40%)}
+#start{padding-top:calc(56px + env(safe-area-inset-top,0px))}
 .brand{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:0;right:0;display:flex;justify-content:center;align-items:center;gap:8px;font-size:13px;font-weight:600;color:rgba(255,255,255,.75);pointer-events:none}
 .brand img{height:30px;width:auto;display:block}
 .brand{direction:ltr}
@@ -165,6 +166,27 @@ html.intl .pr.cl span{flex-basis:100%;font-size:11.5px}
 .share{pointer-events:auto;display:block;width:100%;max-width:340px;margin:10px auto 0;min-height:44px;border:1.5px solid rgba(255,255,255,.35);border-radius:14px;background:transparent;color:#fff;font:600 15px var(--fb),sans-serif;cursor:pointer}
 .saveimg{pointer-events:auto;display:block;margin:8px auto 0;color:var(--mint);font:600 14px var(--fb),sans-serif;text-decoration:underline}
 .saveimg[hidden]{display:none}
+/* 12/30: 오늘의 환자 · 도전장 · 치아 도감 */
+.btn2{pointer-events:auto;display:block;width:100%;max-width:340px;margin:10px auto 0;padding:8px 12px;border:2px solid var(--gold);border-radius:16px;background:rgba(255,200,61,.1);color:var(--gold);font:var(--fdw) 21px var(--fd),sans-serif;line-height:1.15;cursor:pointer}
+.btn2 small{display:block;font:600 12px var(--fb),sans-serif;color:#fff;opacity:.8;margin-top:3px}
+.btn2:active{transform:translateY(2px)}
+.btn2.hot{animation:vsp 1.1s ease-in-out infinite}
+.vsban{display:inline-block;max-width:340px;background:var(--red);color:#fff;font-weight:800;font-size:14px;padding:6px 14px;border-radius:99px;margin-bottom:10px;animation:vsp 1.1s ease-in-out infinite}
+@keyframes vsp{50%{transform:scale(1.05)}}
+.dexbtn{pointer-events:auto;display:inline-block;margin:10px auto 0;padding:7px 16px;border:1.5px solid rgba(255,255,255,.35);border-radius:99px;background:transparent;color:#fff;font:600 14px var(--fb),sans-serif;cursor:pointer}
+.dtag{display:inline-block;background:rgba(255,200,61,.16);color:var(--gold);font-weight:800;font-size:13px;padding:4px 12px;border-radius:99px;margin-bottom:6px}
+.vsres{font-weight:800;font-size:15px;margin:2px 0 8px}.vsres.win{color:var(--mint)}.vsres.lose{color:#ffb4ad}
+.streak{font-size:13px;font-weight:700;color:var(--gold);margin-bottom:8px}
+#dex{background:#14050b;overflow-y:auto}
+.dexcard{max-width:420px;width:100%;margin:auto}
+.dexcard h2{font:var(--fdw) 28px var(--fd),sans-serif;color:var(--gold);text-align:center;margin:4px 0 14px}
+#dexList{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-direction:column;gap:8px}
+#dexList li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;background:rgba(255,255,255,.07);border-radius:14px;padding:10px 12px;text-align:start}
+#dexList .ic2{font-size:26px;text-align:center;line-height:1}
+#dexList b{display:block;font-size:15px}
+#dexList p{margin:2px 0 0;font-size:13px;opacity:.85;line-height:1.35}
+#dexList .met{font-size:12px;color:var(--mint);margin-top:3px}
+#dexList li.lock{opacity:.5}
 #shareBox{display:block;width:100%;max-width:340px;margin:8px auto 0;height:64px;border-radius:10px;border:0;padding:8px;font:14px var(--fb),sans-serif;-webkit-user-select:text;user-select:text;resize:none}
 .promo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:340px;margin:14px auto 0}
 .pr{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 11px;border-radius:14px;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;text-align:left;min-height:84px}
@@ -208,6 +230,7 @@ html:lang(ko) .linkfb p{word-break:keep-all;overflow-wrap:anywhere}
   <div class="overlay" id="start">
     <div class="brand" id="brand"><span class="ap">압구정</span><img src="img/wordmark-light.png" alt="압구정 사랑이아프니"><span>× The Wisdom Tooth Wizard</span></div>
     <div class="card">
+      <div class="vsban" id="vsBan" hidden></div>
       <h1 class="title" id="title"><b data-i="t1">사랑니</b><br><span data-i="t2">뽑기왕</span></h1>
       <p class="sub" data-i="sub">흔들고, 자르고, 뽑아라.</p>
       <ul class="rules">
@@ -217,17 +240,22 @@ html:lang(ko) .linkfb p{word-break:keep-all;overflow-wrap:anywhere}
         <li><svg viewBox="0 0 34 34"><circle cx="17" cy="20" r="11" fill="none" stroke="#ffc83d" stroke-width="2.5"/><path d="M17 26V6M11 12l6-6 6 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="r4">다 흔들리면 위로 휙. 링이 가장 작을 때 PERFECT.</span></li>
       </ul>
       <button class="btn" id="go" data-i="go">진료 시작</button>
+      <button class="btn2" id="daily"><span id="dGo"></span><small id="dSub"></small></button>
       <div class="bestline" id="bestStart"></div>
+      <button class="dexbtn" id="dexBtn"></button><br>
       <label class="langs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M2.5 12h19M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19" fill="none" stroke="#fff" stroke-width="1.6"/></svg><select id="langSel" aria-label="Language"></select></label>
     </div>
   </div>
 
   <div class="overlay" id="over" hidden>
     <div class="card">
+      <div class="dtag" id="oDaily" hidden></div>
       <p class="over-k" id="overWhy"></p>
       <div class="big" id="oScore">0</div>
       <div class="newb" id="oNew" data-i="newBest" hidden>최고 기록 경신</div>
       <div class="near" id="oNear" hidden></div>
+      <div class="vsres" id="oVs" hidden></div>
+      <div class="streak" id="oStreak" hidden></div>
       <div class="stats">
         <div><b id="oPulled">0</b><span data-i="sPulled">뽑은 사랑니</span></div>
         <div><b id="oCombo">0</b><span data-i="sCombo">최대 콤보</span></div>
@@ -258,6 +286,13 @@ html:lang(ko) .linkfb p{word-break:keep-all;overflow-wrap:anywhere}
         <button id="linkFbCopy" data-i="copyLink">주소 복사</button>
       </div>
       <div class="pmore" data-i="madeBy">만든 곳: 압구정사랑이아프니구강악안면외과치과의원</div>
+    </div>
+  </div>
+  <div class="overlay" id="dex" hidden>
+    <div class="dexcard">
+      <h2 id="dexTitle"></h2>
+      <ul id="dexList"></ul>
+      <button class="share" id="dexClose"></button>
     </div>
   </div>
 </div>
@@ -306,6 +341,18 @@ const cssv = k => getComputedStyle(document.documentElement).getPropertyValue(k)
 const FD = cssv('--fd') || '"Black Han Sans"', FDW = cssv('--fdw') || '400', FB = cssv('--fb') || '"Gothic A1"';
 const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
 let best = store.get('stb.best', 0);
+/* 12/30: 오늘의 환자(날짜 고정 시드) · 도전장(?vs=점수&d=번호) · 치아 도감 · 플레이 수 집계 */
+const DAY0 = Date.UTC(2026, 11, 30);
+const dayN = () => { const d = new Date(); return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - DAY0) / 864e5) + 1; };
+const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let q = Math.imul(a ^ a >>> 15, 1 | a); q = q + Math.imul(q ^ q >>> 7, 61 | q) ^ q; return ((q ^ q >>> 14) >>> 0) / 4294967296; };
+let PR = R;   // patient generator: Math.random normally, date-seeded in daily mode
+const QS = new URLSearchParams(location.search);
+const VS = Math.min(1e8, Math.max(0, parseInt(QS.get('vs'), 10) || 0)), VSD = parseInt(QS.get('d'), 10) || 0;
+const DEXK = ['cut', 'nervous', 'hard', 'hook', 'bleeder', 'vessel', 'gold'], DEXI = ['🦷', '😨', '🦴', '🪝', '🩸', '🔴', '💎'];
+let dex = store.get('stb.dex', {});
+const DEBUG = location.search.indexOf('debug') >= 0;
+const track = k => { if (location.hostname !== 'wisdomtoothgame.com') return; try { const f = document.createElement('iframe'); f.hidden = true; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.src = 'p/' + k + '.html'; document.body.appendChild(f); setTimeout(() => f.remove(), 20000); } catch (e) {} };
+const emoLine = () => { const a = G.log || []; return a.length > 16 ? a.slice(0, 15).join('') + '…' : a.join(''); };
 
 /* ---------- sound ---------- */
 const AU = {
@@ -380,16 +427,16 @@ function edgeX(p, y) { return p.mx + 54 - 10 * (y - CREST) / 200; }
 
 function makePatient(n) {
   const t = clamp((n - 1) / 18, 0, 1);
-  const m = { cut: n === 3 || (n > 3 && R() < .38), nervous: n === 5 || (n > 5 && R() < .3), hard: n >= 4 && R() < .28, hook: n >= 7 && R() < .3, gold: n >= 2 && R() < .1, bleeder: n >= 4 && R() < .25, vessel: false };
-  const wR = (lerp(18, 8, t) + (R() - .5) * 3) * (m.hook ? .82 : 1), wL = lerp(21, 11, t) + (R() - .5) * 3;
-  const rl = 150 + R() * 20, sp = R() * 6, hk = m.hook ? 16 : R() * 4;
+  const m = { cut: n === 3 || (n > 3 && PR() < .38), nervous: n === 5 || (n > 5 && PR() < .3), hard: n >= 4 && PR() < .28, hook: n >= 7 && PR() < .3, gold: n >= 2 && PR() < .1, bleeder: n >= 4 && PR() < .25, vessel: false };
+  const wR = (lerp(18, 8, t) + (PR() - .5) * 3) * (m.hook ? .82 : 1), wL = lerp(21, 11, t) + (PR() - .5) * 3;
+  const rl = 150 + PR() * 20, sp = PR() * 6, hk = m.hook ? 16 : PR() * 4;
   const T = { rl, tm: { x: -24 - sp, y: 64 + rl }, td: { x: 24 + sp + hk, y: 64 + rl - hk * .4 }, gold: m.gold, cracks: [] };
-  const p = { n, m, wR, wL, T, need: Math.min(700, 220 + 22 * n) * (m.hard ? 1.45 : 1), time: Math.max(11, 22 - .6 * n), name: NAMES[(R() * NAMES.length) | 0], lim: n === 1 ? 560 : m.bleeder ? 370 : 470, vessel: null };
-  if (m.cut && n > 3 && R() < .65) { p.vessel = { x: 52 + R() * 4, y: 48 + R() * 28, r: 7, done: false }; m.vessel = true; }
+  const p = { n, m, wR, wL, T, need: Math.min(700, 220 + 22 * n) * (m.hard ? 1.45 : 1), time: Math.max(11, 22 - .6 * n), name: NAMES[(PR() * NAMES.length) | 0], lim: n === 1 ? 560 : m.bleeder ? 370 : 470, vessel: null };
+  if (m.cut && n > 3 && PR() < .65) { p.vessel = { x: 52 + PR() * 4, y: 48 + PR() * 28, r: 7, done: false }; m.vessel = true; }
   if (m.cut) {
-    p.cutBase = rad(-30 - R() * 8); p.base = rad(-8 - R() * 6); p.pl = { x: 0, y: 64 }; p.P = { x: 262, y: CREST + 6 };
+    p.cutBase = rad(-30 - PR() * 8); p.base = rad(-8 - PR() * 6); p.pl = { x: 0, y: 64 }; p.P = { x: 262, y: CREST + 6 };
     const o = rot(0, 64, p.cutBase); p.cutP = { x: p.P.x - o.x, y: p.P.y - o.y };
-  } else { p.base = rad((R() - .5) * 8); p.pl = { x: 0, y: 0 }; p.P = { x: 262, y: CREST - 58 }; }
+  } else { p.base = rad((PR() - .5) * 8); p.pl = { x: 0, y: 0 }; p.P = { x: 262, y: CREST - 58 }; }
   const Td = tipW(p, T.td, -rad(wR), 0), t0 = tipW(p, T.td, 0, 0), m0 = tipW(p, T.tm, 0, 0);
   const Xw = Td.x + CANAL_R + 1, hy = Math.max(t0.y, m0.y) + lerp(56, 28, t);
   p.canal = spline([{ x: 460, y: CREST + 16 }, { x: Xw + 30, y: CREST + 64 }, { x: Xw + 5, y: Td.y - 50 }, { x: Xw, y: Td.y },
@@ -620,6 +667,12 @@ function patientHud() {
 }
 function nextPatient() {
   G.n++; G.P = makePatient(G.n);
+  if (G.mode === 'play' && !DEBUG) {
+    const nw = []; DEXK.forEach((k, i) => { if (G.P.m[k]) { if (!dex[k]) nw.push(i); dex[k] = (dex[k] || 0) + 1; } });
+    store.set('stb.dex', dex);
+    nw.forEach((i, j) => { float(200, CREST - 215 + j * 64, t('dexNew'), '#7ff3ff', 26, 2.2); float(200, CREST - 185 + j * 64, DEXI[i] + ' ' + TX.dxN[i], '#ffffff', 22, 2.2); });
+    if (nw.length) AU.lucky();
+  }
   G.stage = G.P.m.cut ? 'cut' : 'wiggle';
   G.w = { phi: 0, jp: 0, jv: 0, jT: 1, acc: 0, L: 0, lift: 0, ptgt: 0 };
   G.time = G.P.time; G.clean = true; G.chunk = null; G.fly = null; G.path = []; drag.on = false; G.prox = 0;
@@ -628,8 +681,13 @@ function nextPatient() {
   renderLayers(); patientHud(); hud();
 }
 let startedAt = 0;
-function startGame() {
+function startGame(daily) {
   const now = Date.now(); if (now - startedAt < 600) return; startedAt = now;
+  if (!$('dex').hidden) return;
+  daily = daily === true; G.daily = daily; G.log = [];
+  if (daily) { G.dayN = dayN(); PR = mulberry(G.dayN * 7919 + 13); const rec = store.get('stb.daily', null); G.practice = !!(rec && rec.day === G.dayN); }
+  else { PR = R; G.practice = false; }
+  track(daily ? 'daily' : 'start');
   if (!cw) resize();
   Object.assign(G, { mode: 'play', score: 0, hearts: 3, n: 0, combo: 0, maxCombo: 0, perfects: 0, pulled: 0, inv: 0, slow: 1, slowT: 0, flash: 0, bled: 0, recHit: false, jk: null });
   parts = []; floats = []; bolts = []; splats = [];
@@ -652,6 +710,18 @@ function endGame(why) {
   const nx = RANKS[ri + 1];
   $('oNext').textContent = nx ? t('next', { rank: nx[1], n: nx[0] - G.pulled }) : t('top');
   $('oRankBar').style.width = (nx ? (G.pulled - RANKS[ri][0]) / (nx[0] - RANKS[ri][0]) * 100 : 100) + '%';
+  track('over');
+  const dtag = $('oDaily'), stk = $('oStreak'), vr = $('oVs');
+  if (G.daily) {
+    dtag.hidden = false; dtag.textContent = t(G.practice ? 'dPrac' : 'dLabel', { n: G.dayN });
+    if (!G.practice) {
+      store.set('stb.daily', { day: G.dayN, score: G.score, emo: emoLine() });
+      const s = store.get('stb.streak', { last: 0, n: 0 }); s.n = s.last === G.dayN - 1 ? s.n + 1 : s.last === G.dayN ? s.n : 1; s.last = G.dayN; store.set('stb.streak', s);
+    }
+    const s2 = store.get('stb.streak', { last: 0, n: 0 }); stk.hidden = !(s2.n >= 2 && s2.last === G.dayN); stk.textContent = t('streak', { n: s2.n });
+  } else { dtag.hidden = true; stk.hidden = true; }
+  if (VS && (!VSD || (G.daily && VSD === G.dayN))) { const d = G.score - VS; vr.hidden = false; vr.className = 'vsres ' + (d > 0 ? 'win' : 'lose'); vr.textContent = d > 0 ? t('vsWin', { n: NUM(d) }) : d < 0 ? t('vsLose', { n: NUM(-d) }) : t('vsTie'); }
+  else vr.hidden = true;
   wrap.classList.add('idle'); $('over').hidden = false; AU.over();
   G.card = null; setTimeout(makeCard, 120);
   setTimeout(() => $('again').focus(), 50);
@@ -664,7 +734,7 @@ function loseHeart(msg, x, y) {
 }
 function fail(msg) {
   if (G.stage === 'wait' || G.mode !== 'play') return;
-  drag.on = false; AU.miss(); G.shake = 8; buzz(120);
+  drag.on = false; AU.miss(); G.shake = 8; buzz(120); if (G.log) G.log.push('💔');
   const over = loseHeart(msg, 200, CREST - 120);
   if (!over) { G.stage = 'wait'; G.wait = 1.1; G.after = nextPatient; }
 }
@@ -673,7 +743,7 @@ function zap(at, msg) {
   drag.on = false;
   const w = G.w; w.phi *= .25; w.jp = 0; w.jv = 0; w.acc = Math.max(0, w.acc - G.P.need * .15); w.L = w.acc / G.P.need;
   lightning(at); burst(at.x, at.y, 26, '#ffe066', 380, 'spark', 300);
-  AU.zap(); buzz([70, 40, 160]);
+  AU.zap(); buzz([70, 40, 160]); if (G.log) G.log.push('⚡');
   loseHeart(msg || t('zap'), at.x, at.y - 30);
 }
 function crack(at) {
@@ -713,6 +783,7 @@ function bleed(at, msg) {
   G.prevStage = G.stage === 'cut' ? 'cut' : 'wiggle';
   G.stage = 'suction'; G.path = [];
   AU.set(AU.drill, 0); AU.set(AU.grind, 0);
+  if (G.log) G.log.push('🩸');
   G.combo = 0; G.clean = false; G.bleeds++; G.bled++; G.tension = 0; setCombo();
   G.shake = 18; G.flash = 1; G.flashCol = '170,0,15'; G.slow = .3; G.slowT = .3; G.inv = .6;
   geyser({ x: P.P.x, y: CREST - 14 }, 80, 1150);
@@ -752,7 +823,7 @@ function extract() {
   const c = poseAt(0, P.m.cut ? 110 : 20);
   floats = floats.filter(f => f.life < .3);
   G.stage = 'fly'; G.fly = { x: G.pose.x, y: G.pose.y, ang: G.pose.ang, vx: (R() - .5) * 160, vy: -1350, va: (R() < .5 ? -1 : 1) * (7 + R() * 4) };
-  G.combo++; G.maxCombo = Math.max(G.maxCombo, G.combo); G.pulled++; if (perfect) G.perfects++;
+  G.combo++; G.maxCombo = Math.max(G.maxCombo, G.combo); G.pulled++; if (perfect) G.perfects++; if (G.log) G.log.push(P.m.gold ? '💎' : '🦷');
   const mult = 1 + .2 * Math.min(G.combo - 1, 10);
   const pts = Math.round(((100 + 10 * P.n) * (perfect ? 2 : 1) + Math.round(G.time * 15) + (G.clean ? 60 : 0)) * mult * (P.m.gold ? 3 : 1));
   G.score += pts; setScore(true); setCombo();
@@ -826,7 +897,7 @@ function drawJackpot(D, sx, sy) {
 }
 function cutOut(p, nextTooth) {
   G.path = []; drag.on = false; AU.set(AU.drill, 0); G.inv = .5; G.combo = 0; G.clean = false; setCombo(); G.shake = 8;
-  if (nextTooth) { AU.crack(); buzz(60); loseHeart(t('sideTooth'), p.x, p.y - 30); }
+  if (nextTooth) { AU.crack(); buzz(60); if (G.log) G.log.push('💔'); loseHeart(t('sideTooth'), p.x, p.y - 30); }
   else { float(p.x, p.y - 40, t('outside'), '#ffffff', 22); G.time = Math.max(0, G.time - 1); AU.miss(); buzz(30); }
 }
 function toCut(pt) { const P = G.P; return rot(pt.x - P.cutP.x, pt.y - P.cutP.y, -P.cutBase); }
@@ -897,12 +968,20 @@ if (window.PointerEvent) {
   cv.addEventListener('touchend', up); cv.addEventListener('touchcancel', up);
   cv.addEventListener('mousedown', onDown); window.addEventListener('mousemove', onMove); window.addEventListener('mouseup', up);
 }
-for (const id of ['go', 'again']) {
-  $(id).addEventListener('click', startGame);
-  $(id).addEventListener('touchend', e => { e.preventDefault(); startGame(); });
-}
+const bindStart = (id, f) => { $(id).addEventListener('click', () => f()); $(id).addEventListener('touchend', e => { e.preventDefault(); f(); }); };
+bindStart('go', () => startGame(false)); bindStart('again', () => startGame(G.daily)); bindStart('daily', () => startGame(true));
+$('dexBtn').addEventListener('click', () => {
+  const N = TX.dxN || window.I18N.en.dxN, X = TX.dxT || window.I18N.en.dxT;
+  $('dexList').innerHTML = DEXK.map((k, i) => dex[k]
+    ? `<li><span class="ic2">${DEXI[i]}</span><div><b>${N[i]}</b><p>${X[i]}</p><div class="met">${t('dexMet', { n: NUM(dex[k]) })}</div></div></li>`
+    : `<li class="lock"><span class="ic2">❓</span><div><b>???</b><p>${t('dexLock')}</p></div></li>`).join('');
+  $('dexTitle').textContent = t('dexTitle'); $('dexClose').textContent = t('dexClose'); $('dex').hidden = false;
+});
+$('dexClose').addEventListener('click', () => { $('dex').hidden = true; });
 $('share').addEventListener('click', () => {
-  const msg = t('shareText', { score: NUM(G.score), n: G.pulled, rank: G.rankName || RANKS[0][1], url: SHARE_URL });
+  const url = SHARE_URL + '?vs=' + G.score + (G.daily ? '&d=' + G.dayN : '');
+  const msg = G.daily ? t('dShare', { game: TX.name, n: G.dayN, emo: emoLine() || '🦷', score: NUM(G.score), url })
+    : t('shareText', { score: NUM(G.score), n: G.pulled, rank: G.rankName || RANKS[0][1], url });
   const f = G.card;
   if (f && navigator.canShare && navigator.share) {
     let can = false; try { can = navigator.canShare({ files: [f] }); } catch (e) {}
@@ -972,7 +1051,7 @@ function makeCard() {
   try { drawCard().toBlob(b => { if (b && G.mode === 'over') G.card = new File([b], 'wisdomtoothgame-score.jpg', { type: 'image/jpeg' }); }, 'image/jpeg', .9); } catch (e) {}
 }
 window.addEventListener('error', e => { const el = $('bestStart'); if (el) el.textContent = 'Error: ' + (e.message || '?'); });
-window.addEventListener('keydown', e => { if (e.target && e.target.tagName === 'SELECT') return; if ((e.key === ' ' || e.key === 'Enter') && G.mode !== 'play') { e.preventDefault(); startGame(); } });
+window.addEventListener('keydown', e => { if (e.target && e.target.tagName === 'SELECT') return; if ((e.key === ' ' || e.key === 'Enter') && G.mode !== 'play') { e.preventDefault(); startGame(G.mode === 'over' ? G.daily : false); } });
 const muteIcon = () => { $('mute').innerHTML = AU.muted
   ? '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 9l5 6M21 9l-5 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>'
   : '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>'; };
@@ -1242,6 +1321,11 @@ function boot() {
   G.P = makePatient(1); G.P.m = { cut: false, nervous: false, hard: false, hook: false, gold: false };
   G.w = { phi: 0, jp: 0, jv: 0, jT: 1, acc: 0, L: .35, lift: 0 }; G.stage = 'demo';
   $('bestStart').textContent = best ? t('bestRec', { n: NUM(best) }) : t('first');
+  { const dn = dayN(), rec = store.get('stb.daily', null);
+    $('dGo').textContent = t('dGo', { n: dn });
+    $('dSub').textContent = rec && rec.day === dn ? t('dDone', { score: NUM(rec.score) }) : t('dSub');
+    $('dexBtn').textContent = t('dexBtn', { n: DEXK.filter(k => dex[k]).length, m: DEXK.length });
+    if (VS && (!VSD || VSD === dn)) { const b = $('vsBan'); b.hidden = false; b.textContent = t('vsBan', { n: NUM(VS) }); if (VSD) $('daily').classList.add('hot'); } }
   muteIcon(); hearts();
   resize(); update(0); render();
   if (window.ResizeObserver) new ResizeObserver(resize).observe(wrap); else window.addEventListener('resize', resize);
